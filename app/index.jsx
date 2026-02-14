@@ -1,0 +1,112 @@
+import { Image, StyleSheet, Text, View } from "react-native";
+import React from "react";
+import SafeLayout from "../components/SafeLayout";
+import logo from "../assets/LOGONAME.png";
+import { Link, useRouter } from "expo-router";
+import { useEffect, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  sync_products,
+  sync_sales,
+  sync_shops,
+  update_tokens,
+} from "../apiCalls/calls";
+import { useNetInfo } from "@react-native-community/netinfo";
+
+const root = () => {
+  const router = useRouter();
+  const netinfo = useNetInfo();
+
+  useEffect(() => {
+    const is_loggedin = async () => {
+      //check if tokens exist
+      const tokens = await AsyncStorage.getItem("tokens");
+      // console.log(await AsyncStorage.getAllKeys());
+      if (tokens) {
+        return true;
+      } else {
+        return false;
+      }
+    };
+    const subStatus = async () => {
+      const status = await AsyncStorage.getItem("sub_data");
+      if (status) {
+        const parsed = JSON.parse(status);
+        // console.log(parsed.status);
+        const today = new Date();
+        const endDate = new Date(parsed.endDate);
+        if (today > endDate) {
+          console.log("subscription depleted");
+          return false;
+        } else {
+          console.log("subscription active");
+          return true;
+        }
+      } else {
+        return false;
+      }
+    };
+    async function getShops() {
+      await update_tokens();
+      // check sub_ status
+      const status = await subStatus();
+      // await AsyncStorage.removeItem("shops");
+      // await AsyncStorage.removeItem("products");
+      // console.log(await AsyncStorage.getItem("shops"));
+
+      const logged = await is_loggedin();
+      if (logged == true) {
+        if (status == true) {
+          router.replace("/root");
+        } else {
+          router.replace("/subscription");
+        }
+      } else {
+        router.replace("/(auth)/login/");
+      }
+    }
+    getShops();
+
+    // check if user is logged in
+  }, []);
+
+  // const backup = async () => {
+  //   await sync_products();
+  //   await sync_sales();
+  //   await sync_shops();
+  // };
+  // if (netinfo.isConnected == true) {
+  //   console.log("online");
+  //   // sync data
+  //   backup();
+  // }
+  return (
+    <SafeLayout
+      style={{
+        backgroundColor: "#fff",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <View
+        style={{
+          width: "100%",
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Image
+          source={logo}
+          style={{ width: 120, height: 120, resizeMode: "contain" }}
+        />
+      </View>
+
+      <Text> © {new Date().getFullYear()} Aden Muhia</Text>
+    </SafeLayout>
+  );
+};
+
+export default root;
+
+const styles = StyleSheet.create({});

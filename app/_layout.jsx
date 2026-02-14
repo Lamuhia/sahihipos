@@ -1,0 +1,260 @@
+import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import React, { useEffect, useState } from "react";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Mainheader from "../components/Mainheader";
+import { router, Stack, useRouter } from "expo-router";
+import { StackScreen } from "react-native-screens";
+import { StatusBar } from "expo-status-bar";
+import SafeLayout from "../components/SafeLayout";
+import { Ionicons } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  sync_expenses,
+  sync_products,
+  sync_sales,
+  sync_shops,
+  sync_suppliers,
+} from "../apiCalls/calls";
+import { PaytoneOne_400Regular } from "@expo-google-fonts/paytone-one";
+import {
+  useFonts,
+  Poppins_400Regular,
+  Poppins_500Medium,
+  Poppins_700Bold,
+  Poppins_600SemiBold,
+  Poppins_800ExtraBold,
+  Poppins_300Light,
+} from "@expo-google-fonts/poppins";
+import { FlushDB, initDB } from "../Db/sqlDB";
+
+const _layout = () => {
+  const [visible, setVisible] = useState(false);
+  const [font] = useFonts({
+    PaytoneOne_400Regular,
+    Poppins_400Regular,
+    Poppins_500Medium,
+    Poppins_700Bold,
+    Poppins_600SemiBold,
+    Poppins_800ExtraBold,
+    Poppins_300Light,
+  });
+
+  useEffect(() => {
+    // load db
+    initDB();
+    // FlushDB();
+  });
+
+  if (!font) {
+    return null; // could return a splash screen instead
+  }
+  const router = useRouter();
+
+  const flushAsync = async () => {
+    await AsyncStorage.multiRemove([
+      "cart",
+      "checkout",
+      "products",
+      "sales",
+      "shops",
+      "sub_data",
+      "tokens",
+      "user",
+      "expenses",
+      "suppliers",
+    ]);
+  };
+
+  const syncdata = async (clearasync) => {
+    await sync_products();
+    await sync_sales();
+    await sync_shops();
+    await sync_expenses();
+    await sync_suppliers();
+    await clearasync();
+  };
+
+  const logout = async () => {
+    try {
+      await syncdata(flushAsync);
+      router.replace("login/");
+      setVisible(false);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  return (
+    <>
+      <Modal
+        // style={{ width: 200, height: 200 }}
+        transparent={true}
+        visible={visible}
+        animationType="none"
+        onRequestClose={() => setVisible(false)}
+      >
+        <Pressable
+          onPress={() => setVisible(false)}
+          style={{
+            width: "100%",
+            height: "100%",
+            // backgroundColor: "red",
+            alignItems: "flex-end",
+            paddingVertical: "20%",
+            paddingHorizontal: 10,
+          }}
+        >
+          <View
+            style={{
+              width: "40%",
+              // height: "40%",
+              backgroundColor: "#252b30ff",
+              elevation: 10,
+              borderRadius: 5,
+              gap: 5,
+              paddingVertical: 10,
+            }}
+          >
+            <Pressable
+              onPress={() => {
+                setVisible(false);
+                router.push("profile/");
+              }}
+              style={({ pressed }) => [
+                styles.options,
+                pressed && styles.optionPressed,
+              ]}
+            >
+              <Text style={{ fontSize: 15, color: "#e0e0e0ff" }}>
+                {" "}
+                Profile{" "}
+              </Text>
+            </Pressable>
+            <Pressable
+              onPress={() => {
+                setVisible(false);
+                router.push("expenses/");
+              }}
+              style={({ pressed }) => [
+                styles.options,
+                pressed && styles.optionPressed,
+              ]}
+            >
+              <Text style={{ fontSize: 15, color: "#e0e0e0ff" }}>
+                {" "}
+                Expenses{" "}
+              </Text>
+            </Pressable>
+            <Pressable
+              onPress={() => {
+                setVisible(false);
+                router.push("suppliers/");
+              }}
+              style={({ pressed }) => [
+                styles.options,
+                pressed && styles.optionPressed,
+              ]}
+            >
+              <Text style={{ fontSize: 15, color: "#e0e0e0ff" }}>
+                {" "}
+                Suppliers{" "}
+              </Text>
+            </Pressable>
+          </View>
+        </Pressable>
+      </Modal>
+      <StatusBar style="dark" backgroundColor="#1b2126" />
+      <SafeLayout style={{ paddingHorizontal: 0 }}>
+        <Stack
+          screenOptions={{
+            headerShown: true,
+            headerStyle: { backgroundColor: "#1b2126" },
+            headerTintColor: "#09C398",
+            headerTitleStyle: { fontFamily: "PaytoneOne_400Regular" },
+          }}
+        >
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="addshop" options={{ title: "Add shop" }} />
+
+          <Stack.Screen
+            name="(shop)/[id]"
+            options={{ headerShown: false, title: "My-Duka" }}
+          />
+          <Stack.Screen
+            name="addproduct/[id]"
+            options={{ title: "Add Product" }}
+          />
+          <Stack.Screen name="edit/[id]" options={{ title: "Edit Product" }} />
+          {/* <Stack.Screen name="editSale/[id]" options={{ title: "Myduka" }} /> */}
+          <Stack.Screen name="editShop/[id]" options={{ title: "Myduka" }} />
+          <Stack.Screen
+            name="(auth)"
+            options={{ title: "My-Duka", headerShown: false }}
+          />
+          <Stack.Screen
+            name="root"
+            options={{
+              headerRight: () => (
+                <Ionicons
+                  onPress={() => setVisible(true)}
+                  name="menu"
+                  color={"white"}
+                  size={24}
+                />
+              ),
+              title: "My-Duka",
+            }}
+          />
+
+          <Stack.Screen
+            name="subscription"
+            options={{
+              title: "My-Duka",
+              headerShown: true,
+              headerBackVisible: false,
+            }}
+          />
+          <Stack.Screen
+            name="stockalerts/[id]"
+            options={{ title: "My-Duka", headerShown: true }}
+          />
+          <Stack.Screen
+            name="sales/[id]"
+            options={{ title: "My-Duka", headerShown: true }}
+          />
+          <Stack.Screen
+            name="profile"
+            options={{ title: "My-Duka", headerShown: false }}
+          />
+          <Stack.Screen
+            name="expenses"
+            options={{ title: "My-Duka", headerShown: true }}
+          />
+          <Stack.Screen
+            name="suppliers"
+            options={{ title: "My-Duka", headerShown: true }}
+          />
+        </Stack>
+      </SafeLayout>
+    </>
+  );
+};
+
+export default _layout;
+
+const styles = StyleSheet.create({
+  body: {
+    backgroundColor: "#ddd",
+    flex: 1,
+    padding: 10,
+  },
+  container: {
+    flex: 1,
+  },
+  options: {
+    height: 50,
+    justifyContent: "center",
+  },
+  optionPressed: {
+    backgroundColor: "#696969ff",
+  },
+});
