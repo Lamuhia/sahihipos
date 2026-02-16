@@ -91,7 +91,7 @@ const EditShop = () => {
         product.stock,
         product.id,
         0,
-        1
+        1,
       );
     }
     Alert.alert("Success", "Deleted Successfully");
@@ -156,7 +156,7 @@ const EditShop = () => {
                         deleteShop();
                       },
                     },
-                  ]
+                  ],
                 );
               }}
               style={{
@@ -191,6 +191,7 @@ const EditShop = () => {
             <TextInput
               style={styles.textinput}
               placeholder="Shop name..."
+              placeholderTextColor={"#414141"}
               value={name}
               onChangeText={setName}
             />
@@ -208,6 +209,7 @@ const EditShop = () => {
               multiline={true}
               numberOfLines={7}
               placeholder="Describe the shop..."
+              placeholderTextColor={"#414141"}
               textAlignVertical="top"
               onChangeText={setDescription}
             />
@@ -267,8 +269,9 @@ const styles = StyleSheet.create({
     borderColor: "#D5D5D5",
     padding: 10,
     fontSize: 16,
-    backgroundColor: "#fff",
+    // backgroundColor: "#fff",
     fontFamily: "Poppins_400Regular",
+    color: "black",
   },
   textinput: {
     fontFamily: "Poppins_400Regular",
@@ -278,6 +281,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 10,
     fontSize: 16,
-    backgroundColor: "#fff",
+    // backgroundColor: "#fff",
+    color: "black",
   },
 });

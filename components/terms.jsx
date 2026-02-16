@@ -7,7 +7,7 @@ export default function TermsAndPrivacyScreen(props) {
       <ScrollView style={styles.content}>
         <Text style={styles.title}>Terms & Conditions and Privacy Policy</Text>
 
-        <Text style={styles.subtitle}>[Your POS App Name]</Text>
+        <Text style={styles.subtitle}>SAHIHI POS</Text>
 
         <Text style={styles.paragraph}>
           By using this Point of Sale (POS) application, you agree to the
@@ -99,7 +99,7 @@ export default function TermsAndPrivacyScreen(props) {
         <Text style={styles.heading}>14. Contact</Text>
         <Text style={styles.paragraph}>
           For questions or concerns, contact us at:
-          {"\n"}Email: support@yourapp.com
+          {"\n"}Email: support@mypocketduka.com
         </Text>
 
         <Text style={styles.footer}>Last Updated: [Date]</Text>

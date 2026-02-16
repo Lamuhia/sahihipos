@@ -49,7 +49,7 @@ const AddProduct = () => {
       const allShops = await getDBshops();
       setShops(allShops);
       const thisShop = allShops.find(
-        (element) => String(element.id) === String(id)
+        (element) => String(element.id) === String(id),
       );
       setShopname(thisShop.name);
       setShop(thisShop);
@@ -86,7 +86,7 @@ const AddProduct = () => {
         sp,
         sp - bp,
         stock,
-        id
+        id,
       );
       // await AsyncStorage.setItem("products", JSON.stringify(updatedProducts));
       alert(`${name} added succeccfully`);
@@ -163,6 +163,7 @@ const AddProduct = () => {
               <TextInput
                 style={styles.textinput}
                 placeholder="Product name"
+                placeholderTextColor={"#414141"}
                 value={name}
                 onChangeText={setName}
               />
@@ -179,6 +180,7 @@ const AddProduct = () => {
                 <TextInput
                   style={{ ...styles.textinput, width: "100%" }}
                   keyboardType="decimal-pad"
+                  placeholderTextColor={"#414141"}
                   placeholder="Buying Price"
                   value={bp}
                   onChangeText={setBp}
@@ -195,6 +197,7 @@ const AddProduct = () => {
                 <TextInput
                   style={{ ...styles.textinput, width: "100%" }}
                   placeholder="Selling price"
+                  placeholderTextColor={"#414141"}
                   keyboardType="decimal-pad"
                   value={sp}
                   onChangeText={setSp}
@@ -210,6 +213,7 @@ const AddProduct = () => {
               <TextInput
                 style={styles.textinput}
                 keyboardType="number-pad"
+                placeholderTextColor={"#414141"}
                 placeholder="Stock"
                 value={stock}
                 onChangeText={setStock}
@@ -224,6 +228,7 @@ const AddProduct = () => {
             >
               <TextInput
                 style={styles.textArea}
+                placeholderTextColor={"#414141"}
                 multiline={true}
                 numberOfLines={7}
                 placeholder="description (optional)..."
@@ -287,9 +292,10 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
     fontSize: 16,
-    backgroundColor: "#fafafa",
+    // backgroundColor: "#fafafa",
     borderColor: "#D5D5D5",
     fontFamily: "Poppins_400Regular",
+    color: "black",
   },
   textinput: {
     borderColor: "gray",
@@ -298,7 +304,8 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
     fontSize: 16,
-    backgroundColor: "#fafafa",
+    // backgroundColor: "#fafafa",
+    color: "black",
     fontFamily: "Poppins_400Regular",
   },
 });

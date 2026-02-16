@@ -130,10 +130,12 @@ const reset = () => {
                       height: 50,
                       borderWidth: 1,
                       borderColor: "#d5d5d5",
-                      backgroundColor: "#f3f3f3",
+                      // backgroundColor: "#f3f3f3",
                       borderRadius: 20,
+                      color: "black",
                     }}
                     placeholder="code..."
+                    placeholderTextColor={"#414141"}
                     onChangeText={(text) => setCode(text)}
                   ></TextInput>
                   {/* <Text style={{ fontFamily: "Poppins_500Medium" }}>
@@ -191,6 +193,7 @@ const reset = () => {
                   }}
                   style={{ flex: 1 }}
                   placeholder="Phone number..."
+                  placeholderTextColor={"#414141"}
                   keyboardType="phone-pad"
                 ></TextInput>
               </View>
@@ -271,7 +274,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     // marginVertical: 20,
-    backgroundColor: "#fafafa",
+    // backgroundColor: "#fafafa",
     borderRadius: 10,
     borderWidth: 1,
     borderColor: "#d5d5d5",

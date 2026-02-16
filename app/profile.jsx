@@ -134,17 +134,21 @@ const profile = () => {
   const backupData = async () => {
     try {
       if (netinfo.isConnected == true) {
-        // sync data
-        await sync_products();
-        await sync_sales();
-        await sync_shops();
-        await sync_expenses();
-        await sync_suppliers();
-        setbVisible(false);
-        Alert.alert(
-          "Back up Started",
-          "back up has started successfully. you can continue using the app as back up runs in the background",
-        );
+        try {
+          // sync data
+          await sync_products();
+          await sync_sales();
+          await sync_shops();
+          await sync_expenses();
+          await sync_suppliers();
+          setbVisible(false);
+          Alert.alert(
+            "Back up Started",
+            "back up has started successfully. you can continue using the app as back up runs in the background",
+          );
+        } catch (error) {
+          Alert.alert("error", error);
+        }
       } else {
         Alert.alert(
           "Network Error",

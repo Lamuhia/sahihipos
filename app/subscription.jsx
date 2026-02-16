@@ -41,6 +41,8 @@ const subscription = () => {
 
       if (subscription == true) {
         router.replace("root/");
+      } else {
+        router.canGoBack(false);
       }
     };
     subStatus();

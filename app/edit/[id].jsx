@@ -134,7 +134,7 @@ const editProduct = () => {
                           deleteProduct();
                         },
                       },
-                    ]
+                    ],
                   );
                 }}
                 style={{
@@ -174,6 +174,7 @@ const editProduct = () => {
                 value={name}
                 style={styles.textinput}
                 placeholder="Product name"
+                placeholderTextColor={"#414141"}
                 onChangeText={setName}
               />
             </View>
@@ -191,6 +192,7 @@ const editProduct = () => {
                   style={{ ...styles.textinput, width: "100%" }}
                   keyboardType="decimal-pad"
                   placeholder="Buying Price"
+                  placeholderTextColor={"#414141"}
                   onChangeText={setBp}
                 />
               </View>
@@ -205,6 +207,7 @@ const editProduct = () => {
                 <TextInput
                   style={{ ...styles.textinput, width: "100%" }}
                   placeholder="Selling price"
+                  placeholderTextColor={"#414141"}
                   keyboardType="decimal-pad"
                   value={sp.toString()}
                   onChangeText={setSp}
@@ -221,6 +224,7 @@ const editProduct = () => {
                 style={styles.textinput}
                 keyboardType="number-pad"
                 placeholder="Stock"
+                placeholderTextColor={"#414141"}
                 value={stock.toString()}
                 onChangeText={setStock}
               />
@@ -237,6 +241,7 @@ const editProduct = () => {
                 multiline={true}
                 numberOfLines={7}
                 placeholder="description (optional)..."
+                placeholderTextColor={"#414141"}
                 textAlignVertical="top"
                 value={product.description}
                 onChangeText={setDes}
@@ -297,9 +302,10 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
     fontSize: 16,
-    backgroundColor: "#fafafa",
+    // backgroundColor: "#fafafa",
     borderColor: "#D5D5D5",
     fontFamily: "Poppins_400Regular",
+    color: "black",
   },
   textinput: {
     borderColor: "gray",
@@ -308,7 +314,8 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
     fontSize: 16,
-    backgroundColor: "#fafafa",
+    // backgroundColor: "#fafafa",
     fontFamily: "Poppins_400Regular",
+    color: "black",
   },
 });

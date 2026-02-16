@@ -41,9 +41,14 @@ const sales = () => {
   const [sales, setSales] = useState([]);
   const [saleItems, setsaleItems] = useState([]);
   const [validSales, setValidSales] = useState([]);
+  const [filterdSales, setfilterdSales] = useState([]);
   const [ModalData, setModalData] = useState({});
   const [visible, setVisible] = useState(false);
   const router = useRouter();
+  const [monvisible, setmonvisible] = useState(false);
+  const [msgvisible, setmsgVisible] = useState(false);
+  const [message, setmsg] = useState("");
+
   const [fontsloaded] = useFonts({
     Poppins_400Regular,
     Poppins_500Medium,
@@ -59,6 +64,7 @@ const sales = () => {
   const loadSales = async () => {
     const validSales = await GetValidShopSales(id);
     setValidSales(validSales);
+    setfilterdSales(validSales);
   };
 
   const getdata = async (saleID) => {
@@ -160,6 +166,41 @@ const sales = () => {
     ]);
   };
 
+  const filterbymonth = async (month) => {
+    console.log("valid sales: ", validSales);
+    console.log(month);
+    setmsgVisible(true);
+    const months = [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
+    ];
+
+    const allsales = validSales;
+    const filterd = allsales.filter((sale) => {
+      console.log("sale month", new Date(sale.createdAt).getMonth());
+      return new Date(sale.createdAt).getMonth() === month;
+    });
+
+    if (filterd.length > 0) {
+      console.log("filterd: ", filterd);
+      setfilterdSales(filterd);
+      setmsg(`Showing sales for ${months[month]}`);
+    } else {
+      setfilterdSales([]);
+      setmsg(`No sales for ${months[month]}`);
+    }
+  };
+
   return (
     <SafeLayout style={styles.container}>
       <View style={styles.header}>
@@ -173,7 +214,7 @@ const sales = () => {
         </View>
 
         <Pressable
-          onPress={() => setVisible(true)}
+          onPress={() => setmonvisible(true)}
           style={({ pressed }) => [styles.btn, pressed && styles.pressed]}
         >
           <Text style={{ color: "#fff", fontFamily: "Poppins_500Medium" }}>
@@ -182,9 +223,38 @@ const sales = () => {
           <Ionicons name="funnel-outline" size={20} color={"#fff"} />
         </Pressable>
       </View>
+      {msgvisible === true ? (
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+            width: "100%",
+            margin: 5,
+          }}
+        >
+          <Text>{message}</Text>
+          <Pressable
+            onPress={() => {
+              setfilterdSales(validSales);
+              setmsgVisible(false);
+            }}
+            style={{
+              flexDirection: "row",
+              padding: 3,
+              borderWidth: 2,
+              borderColor: "#000",
+              borderRadius: 20,
+            }}
+          >
+            <Text>clear filter</Text>
+            <Ionicons name="close" size={20} />
+          </Pressable>
+        </View>
+      ) : null}
 
       <FlatList
-        data={validSales}
+        data={filterdSales}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <SaleCard
@@ -201,6 +271,166 @@ const sales = () => {
           />
         )}
       />
+
+      <Modal
+        visible={monvisible}
+        transparent={true}
+        onRequestClose={() => setmonvisible(false)}
+      >
+        <Pressable
+          onPress={() => setmonvisible(false)}
+          style={{
+            flex: 1,
+            width: "100%",
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: "#0000005e",
+          }}
+        >
+          <View
+            style={{
+              backgroundColor: "#fff",
+              borderRadius: 10,
+              width: "75%",
+              alignItems: "center",
+            }}
+          >
+            <View
+              style={{
+                width: "100%",
+                height: 50,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "#09C398",
+                borderTopLeftRadius: 10,
+                borderTopRightRadius: 10,
+              }}
+            >
+              <Text style={{ fontFamily: "Poppins_500Medium", color: "#fff" }}>
+                Pick month
+              </Text>
+            </View>
+            <View
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                flexWrap: "wrap",
+                justifyContent: "space-around",
+                padding: 15,
+              }}
+            >
+              <Pressable
+                onPress={() => {
+                  filterbymonth(0);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>Jan</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  filterbymonth(1);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>Feb</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  filterbymonth(2);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>Mar</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  filterbymonth(3);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>Apr</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  filterbymonth(4);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>May</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  filterbymonth(5);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>Jun</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  filterbymonth(6);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>Jul</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  filterbymonth(7);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>Aug</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  filterbymonth(8);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>Sep</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  filterbymonth(9);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>Oct</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  filterbymonth(10);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>Nov</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  filterbymonth(11);
+                  setmonvisible(false);
+                }}
+                style={styles.mon}
+              >
+                <Text style={styles.montxt}>Dec</Text>
+              </Pressable>
+            </View>
+          </View>
+        </Pressable>
+      </Modal>
 
       <Modal
         transparent={true}
@@ -382,5 +612,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#fff",
     backgroundColor: "#079473ff",
+  },
+  mon: {
+    width: 65,
+    height: 65,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  montxt: {
+    fontFamily: "Poppins_400Regular",
+    fontSize: 15,
   },
 });

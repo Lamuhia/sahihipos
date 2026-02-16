@@ -35,7 +35,7 @@ const products = () => {
         const allShops = await getDBshops();
         // console.log("id:", id);
         const thisShop = allShops.find(
-          (shop) => String(shop.id) === String(id)
+          (shop) => String(shop.id) === String(id),
         );
         setShopname(thisShop.name);
       }
@@ -53,7 +53,7 @@ const products = () => {
 
       getShop();
       loadProducts();
-    }, [])
+    }, []),
   );
 
   useEffect(() => {
@@ -62,8 +62,8 @@ const products = () => {
     } else {
       setfilterd(
         products.filter((element) =>
-          element.name.toLowerCase().includes(search.toLowerCase())
-        )
+          element.name.toLowerCase().includes(search.toLowerCase()),
+        ),
       );
     }
   }, [search]);
@@ -91,13 +91,14 @@ const products = () => {
               width: "100%",
               height: 40,
               justifyContent: "space-between",
-              backgroundColor: "#FAFAFA",
+              // backgroundColor: "#FAFAFA",
               marginVertical: 10,
             }}
           >
             <TextInput
-              style={{ flex: 1 }}
+              style={{ flex: 1, color: "black" }}
               placeholder="Search..."
+              placeholderTextColor={"#414141"}
               onChangeText={(text) => setSearch(text)}
             ></TextInput>
             <View

@@ -111,6 +111,7 @@ const Addshop = () => {
             <TextInput
               style={styles.textinput}
               placeholder="Shop name..."
+              placeholderTextColor={"#414141"}
               value={name}
               onChangeText={setName}
             />
@@ -128,6 +129,7 @@ const Addshop = () => {
               multiline={true}
               numberOfLines={7}
               placeholder="Describe the shop..."
+              placeholderTextColor={"#414141"}
               textAlignVertical="top"
               onChangeText={setDescription}
             />
@@ -187,7 +189,7 @@ const styles = StyleSheet.create({
     borderColor: "#D5D5D5",
     padding: 10,
     fontSize: 16,
-    backgroundColor: "#fff",
+    // backgroundColor: "#fff",
     fontFamily: "Poppins_400Regular",
   },
   textinput: {
@@ -198,6 +200,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 10,
     fontSize: 16,
-    backgroundColor: "#fff",
+    // backgroundColor: "#fff",
   },
 });

@@ -165,7 +165,7 @@ const cart = () => {
                 <TextInput
                   onChangeText={(text) => setDiscount(text)}
                   style={{
-                    backgroundColor: "#fafafa",
+                    // backgroundColor: "#fafafa",
                     borderBlockColor: "#d5d5d5",
                     borderRadius: 10,
                     height: 40,
@@ -173,8 +173,10 @@ const cart = () => {
                     borderWidth: 1,
                     borderColor: "#d5d5d5",
                     textAlign: "right",
+                    color: "black",
                   }}
                   placeholder="0.00"
+                  placeholderTextColor={"#414141"}
                   keyboardType="decimal-pad"
                 ></TextInput>
               </View>

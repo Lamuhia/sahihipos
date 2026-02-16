@@ -152,6 +152,7 @@ const signup = () => {
                 style={{ flex: 1 }}
                 keyboardType="phone-pad"
                 placeholder="phone number"
+                placeholderTextColor={"#414141"}
               ></TextInput>
             </View>
             {phoneValidationError === true ? (
@@ -176,6 +177,7 @@ const signup = () => {
                 value={name}
                 style={{ flex: 1 }}
                 placeholder="Full name..."
+                placeholderTextColor={"#414141"}
               ></TextInput>
             </View>
             {nameValidationError === true ? (
@@ -208,6 +210,7 @@ const signup = () => {
                 style={{ flex: 1 }}
                 placeholder="Password..."
                 secureTextEntry={visible == true ? false : true}
+                placeholderTextColor={"#414141"}
               ></TextInput>
               <Pressable
                 style={{ padding: 10 }}
@@ -245,9 +248,10 @@ const signup = () => {
                   }
                   setPass2(text);
                 }}
-                style={{ flex: 1 }}
+                style={{ flex: 1, color: "black" }}
                 placeholder="Confirm password..."
                 secureTextEntry={visible == true ? false : true}
+                placeholderTextColor={"#414141"}
               ></TextInput>
               <Pressable
                 style={{ padding: 10 }}
@@ -376,7 +380,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     // marginVertical: 20,
-    backgroundColor: "#fafafa",
+    // backgroundColor: "#fafafa",
     borderRadius: 10,
     borderWidth: 1,
     borderColor: "#d5d5d5",

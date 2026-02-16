@@ -645,20 +645,24 @@ const expenses = () => {
 
             <View style={[styles.inputs, { marginVertical: 10 }]}>
               <TextInput
+                style={{ width: "100%" }}
                 onChangeText={(text) => {
                   setExName(text);
                 }}
                 placeholder="Expense name"
+                placeholderTextColor={"#414141"}
               ></TextInput>
             </View>
             <Text style={{ color: "#a01313ff" }}>{alertText}</Text>
 
             <View style={[styles.inputs, { marginVertical: 10 }]}>
               <TextInput
+                style={{ width: "100%" }}
                 onChangeText={(text) => {
                   setAmount(text);
                 }}
                 placeholder="amount"
+                placeholderTextColor={"#414141"}
                 keyboardType="decimal-pad"
               ></TextInput>
             </View>
@@ -754,7 +758,7 @@ const styles = StyleSheet.create({
     fontFamily: "Poppins_400Regular",
   },
   inputs: {
-    backgroundColor: "#fafafa",
+    // backgroundColor: "#fafafa",
     borderWidth: 1,
     borderRadius: 10,
     borderColor: "#d5d5d5",
@@ -763,6 +767,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     padding: 3,
+    color: "black",
   },
   mon: {
     width: 65,

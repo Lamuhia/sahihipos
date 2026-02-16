@@ -159,13 +159,14 @@ const suppliers = () => {
           width: "100%",
           height: 40,
           justifyContent: "space-between",
-          backgroundColor: "#FAFAFA",
+          // backgroundColor: "#FAFAFA",
           marginVertical: 10,
         }}
       >
         <TextInput
-          style={{ flex: 1 }}
+          style={{ flex: 1, color: "black" }}
           placeholder="Search product name..."
+          placeholderTextColor={"#414141"}
           onChangeText={(text) => setSearch(text)}
         ></TextInput>
         <View
@@ -291,6 +292,7 @@ const suppliers = () => {
                 style={{ flex: 1 }}
                 onChangeText={(text) => setSupName(text)}
                 placeholder="Supplier name"
+                placeholderTextColor={"#414141"}
               ></TextInput>
             </View>
 
@@ -299,6 +301,7 @@ const suppliers = () => {
                 style={{ flex: 1 }}
                 onChangeText={(text) => setProdName(text)}
                 placeholder="Product name"
+                placeholderTextColor={"#414141"}
               ></TextInput>
             </View>
             <View style={[styles.inputs, { marginVertical: 10 }]}>
@@ -306,6 +309,7 @@ const suppliers = () => {
                 style={{ flex: 1 }}
                 onChangeText={(text) => setSupPhone(text)}
                 placeholder="Phone"
+                placeholderTextColor={"#414141"}
                 keyboardType="decimal-pad"
               ></TextInput>
             </View>
@@ -361,7 +365,7 @@ const styles = StyleSheet.create({
     fontFamily: "Poppins_500Medium",
   },
   inputs: {
-    backgroundColor: "#fafafa",
+    // backgroundColor: "#fafafa",
     borderWidth: 1,
     borderRadius: 10,
     borderColor: "#d5d5d5",
@@ -370,6 +374,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     padding: 3,
+    color: "black",
   },
   card: {
     backgroundColor: "#fff",

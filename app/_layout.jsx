@@ -26,9 +26,11 @@ import {
   Poppins_300Light,
 } from "@expo-google-fonts/poppins";
 import { FlushDB, initDB } from "../Db/sqlDB";
+import { useNetInfo } from "@react-native-community/netinfo";
 
 const _layout = () => {
   const [visible, setVisible] = useState(false);
+  const netinfo = useNetInfo();
   const [font] = useFonts({
     PaytoneOne_400Regular,
     Poppins_400Regular,
@@ -63,6 +65,7 @@ const _layout = () => {
       "expenses",
       "suppliers",
     ]);
+    await FlushDB();
   };
 
   const syncdata = async (clearasync) => {
@@ -76,13 +79,28 @@ const _layout = () => {
 
   const logout = async () => {
     try {
-      await syncdata(flushAsync);
-      router.replace("login/");
-      setVisible(false);
+      if (netinfo.isConnected == true) {
+        await syncdata(flushAsync);
+
+        // await showTables();
+        router.replace("login/");
+      } else {
+        Alert.alert("Network Error", "You need to be online to logout");
+      }
     } catch (error) {
       console.log(error);
     }
   };
+
+  // const logout = async () => {
+  //   try {
+  //     await syncdata(flushAsync);
+  //     router.replace("login/");
+  //     setVisible(false);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
   return (
     <>
       <Modal
@@ -211,6 +229,15 @@ const _layout = () => {
               title: "My-Duka",
               headerShown: true,
               headerBackVisible: false,
+              headerRight: () => (
+                <Pressable
+                  onPress={() => {
+                    logout();
+                  }}
+                >
+                  <Ionicons name="log-out" size={24} color={"white"} />
+                </Pressable>
+              ),
             }}
           />
           <Stack.Screen
@@ -219,6 +246,10 @@ const _layout = () => {
           />
           <Stack.Screen
             name="sales/[id]"
+            options={{ title: "My-Duka", headerShown: true }}
+          />
+          <Stack.Screen
+            name="receipt/[id]"
             options={{ title: "My-Duka", headerShown: true }}
           />
           <Stack.Screen

@@ -122,9 +122,14 @@ const login = () => {
                       setValidationCheck(false);
                     }
                   }}
-                  style={{ flex: 1 }}
+                  style={{
+                    flex: 1,
+                    fontFamily: "Poppins_400Regular",
+                    color: "#000",
+                  }}
                   placeholder="Phone number..."
                   keyboardType="phone-pad"
+                  placeholderTextColor={"#414141"}
                 ></TextInput>
               </View>
               {validationCheck == true ? (
@@ -138,9 +143,14 @@ const login = () => {
               <View style={styles.fields}>
                 <TextInput
                   onChangeText={(text) => setPassword(text)}
-                  style={{ flex: 1, fontFamily: "Poppins_400Regular" }}
+                  style={{
+                    flex: 1,
+                    fontFamily: "Poppins_400Regular",
+                    color: "#000",
+                  }}
                   placeholder="Password..."
                   secureTextEntry={visible == true ? false : true}
+                  placeholderTextColor={"#414141"}
                 ></TextInput>
                 <Pressable
                   style={{ padding: 10 }}
@@ -246,7 +256,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     // marginVertical: 20,
-    backgroundColor: "#fafafa",
+    // backgroundColor: "#fafafa",
     borderRadius: 10,
     borderWidth: 1,
     borderColor: "#d5d5d5",
