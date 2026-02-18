@@ -4,7 +4,7 @@ let db;
 
 export const openDB = async () => {
   if (!db) {
-    db = await SQLITEDB.openDatabaseAsync("myDuka.db");
+    db = SQLITEDB.openDatabaseAsync("myDuka.db");
   }
   return db;
 };
