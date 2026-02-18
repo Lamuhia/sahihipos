@@ -58,14 +58,24 @@ const sales = () => {
 
   useFocusEffect(
     useCallback(() => {
+      let isActive = true;
+
+      const loadSales = async () => {
+        if (!id) {
+          return;
+        }
+        const validSales = await GetValidShopSales(id);
+        if (isActive) {
+          setValidSales(validSales);
+          setfilterdSales(validSales);
+        }
+      };
       loadSales();
-    }, []),
+      return () => {
+        isActive = false;
+      };
+    }, [id]),
   );
-  const loadSales = async () => {
-    const validSales = await GetValidShopSales(id);
-    setValidSales(validSales);
-    setfilterdSales(validSales);
-  };
 
   const getdata = async (saleID) => {
     const data = await getSaleItems(saleID);

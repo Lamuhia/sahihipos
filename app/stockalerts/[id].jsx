@@ -1,27 +1,48 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { StyleSheet, Text, View, FlatList, Pressable } from "react-native";
 
 import SafeLayout from "../../components/SafeLayout";
 import { StockAlerts } from "../../Db/queries";
 import { Ionicons } from "@expo/vector-icons";
 import ProductCard from "../../components/ProductCard";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 
 export default function stockalerts() {
   const { id } = useLocalSearchParams();
   const [products, setProducts] = useState([]);
   const router = useRouter();
-  useEffect(() => {
-    const loadProducts = async () => {
-      const prods = await StockAlerts(id);
-      if (prods) {
-        setProducts(prods);
-      } else {
-        setProducts([]);
-      }
-    };
-    loadProducts();
-  });
+  useFocusEffect(
+    useCallback(() => {
+      let isActive = true;
+
+      const loadProducts = async () => {
+        if (!id) return;
+        const prods = await StockAlerts(id);
+        if (isActive) {
+          if (prods) {
+            setProducts(prods);
+          } else {
+            setProducts([]);
+          }
+        }
+      };
+      loadProducts();
+      return () => {
+        isActive = false;
+      };
+    }, [id]),
+  );
+  // useEffect(() => {
+  //   const loadProducts = async () => {
+  //     const prods = await StockAlerts(id);
+  //     if (prods) {
+  //       setProducts(prods);
+  //     } else {
+  //       setProducts([]);
+  //     }
+  //   };
+  //   loadProducts();
+  // });
 
   return (
     <SafeLayout edges={["left"]}>

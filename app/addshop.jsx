@@ -24,6 +24,7 @@ const Addshop = () => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [shops, setShops] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     async function getShops() {
@@ -35,7 +36,13 @@ const Addshop = () => {
   }, []);
 
   const addshop = async () => {
-    if (name.length > 0 && description.length > 0) {
+    if (loading) return;
+    if (!name || !description) {
+      Alert.alert("", "missing fields");
+      return;
+    }
+    try {
+      setLoading(true);
       const newShop = {
         name: name,
         description: description,
@@ -53,8 +60,10 @@ const Addshop = () => {
       setDescription("");
       alert("added ");
       router.back();
-    } else {
-      Alert.alert("the fields should not be empty");
+    } catch (error) {
+      Alert.alert("Error", "failed to add shop");
+    } finally {
+      setLoading(false);
     }
   };
 

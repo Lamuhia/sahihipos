@@ -1,8 +1,8 @@
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
 import { Ionicons } from "@expo/vector-icons";
-import { useLocalSearchParams } from "expo-router";
+import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { GetDBSale, getDBshop, getSaleItems } from "../../Db/sqlDB.jsx";
 import SafeLayout from "../../components/SafeLayout.jsx";
 import {
@@ -15,22 +15,57 @@ const receipt = () => {
   const [sale, setSale] = useState({});
   const [shopname, setShopName] = useState();
   const [saleItems, setsaleItems] = useState([]);
-  useEffect(() => {
-    const loadSale = async () => {
-      const sale = await GetDBSale(id);
-      const Items = await getSaleItems(id);
-      if (sale) {
-        const shop = await getDBshop(sale.shop_id);
-        setShopName(shop.name);
-        setSale(sale);
-      }
-      if (Items) {
-        setsaleItems(Items["f"]);
-        console.log(Items["f"]);
-      }
-    };
-    loadSale();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+
+      const loadSale = async () => {
+        if (!id) return;
+        const [sale, Items] = await Promise.all([
+          GetDBSale(id),
+          getSaleItems(id),
+        ]);
+
+        // const sale = await GetDBSale(id);
+        // const Items = await getSaleItems(id);
+
+        if (sale) {
+          const shop = await getDBshop(sale.shop_id);
+          if (active) {
+            setShopName(shop.name);
+            setSale(sale);
+          }
+        }
+        if (Items) {
+          if (active) {
+            setsaleItems(Items["f"]);
+            console.log(Items["f"]);
+          }
+        }
+      };
+      loadSale();
+
+      return () => {
+        active = false;
+      };
+    }, [id]),
+  );
+  // useEffect(() => {
+  //   const loadSale = async () => {
+  //     const sale = await GetDBSale(id);
+  //     const Items = await getSaleItems(id);
+  //     if (sale) {
+  //       const shop = await getDBshop(sale.shop_id);
+  //       setShopName(shop.name);
+  //       setSale(sale);
+  //     }
+  //     if (Items) {
+  //       setsaleItems(Items["f"]);
+  //       console.log(Items["f"]);
+  //     }
+  //   };
+  //   loadSale();
+  // }, [id]);
 
   return (
     <SafeLayout style={{ gap: 10 }}>

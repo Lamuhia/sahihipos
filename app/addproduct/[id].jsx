@@ -26,6 +26,7 @@ import {
 import { addNewProduct, getDBproducts, getDBshops } from "../../Db/sqlDB";
 
 const AddProduct = () => {
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
   const { id } = useLocalSearchParams();
   const [shop, setShop] = useState({});
@@ -71,32 +72,40 @@ const AddProduct = () => {
   }
 
   const addProduct = async () => {
-    if (
-      name.length > 0 &&
-      bp.length > 0 &&
-      sp.length > 0 &&
-      stock.length > 0 &&
-      des.length > 0
-    ) {
+    if (loading) return;
+    if (!name || !bp || !sp || !stock || !des) {
+      Alert.alert("Missing fields");
+      return;
+    }
+    try {
+      setLoading(true);
+      const buyingPrice = Number(bp);
+      const sellingPrice = Number(sp);
+      const quantity = Number(stock);
+
       await addNewProduct(
         name,
         des,
         new Date().toISOString(),
-        bp,
-        sp,
-        sp - bp,
-        stock,
+        buyingPrice,
+        sellingPrice,
+        sellingPrice - buyingPrice,
+        quantity,
         id,
       );
-      // await AsyncStorage.setItem("products", JSON.stringify(updatedProducts));
-      alert(`${name} added succeccfully`);
+
+      Alert.alert("", `${name} added successfully`);
+
       setName("");
       setDes("");
       setBp("");
       setSp("");
       setStock("");
-    } else {
-      Alert.alert("missing fields");
+    } catch (error) {
+      console.log("Add product error:", error);
+      Alert.alert("Error", "Failed to add product");
+    } finally {
+      setLoading(false);
     }
   };
 
