@@ -159,7 +159,7 @@ const suppliers = () => {
           width: "100%",
           height: 40,
           justifyContent: "space-between",
-          // backgroundColor: "#FAFAFA",
+          backgroundColor: "#FAFAFA",
           marginVertical: 10,
         }}
       >
@@ -289,7 +289,7 @@ const suppliers = () => {
 
             <View style={[styles.inputs, { marginVertical: 10 }]}>
               <TextInput
-                style={{ flex: 1 }}
+                style={{ flex: 1, color: "black" }}
                 onChangeText={(text) => setSupName(text)}
                 placeholder="Supplier name"
                 placeholderTextColor={"#414141"}
@@ -298,7 +298,7 @@ const suppliers = () => {
 
             <View style={[styles.inputs, { marginVertical: 10 }]}>
               <TextInput
-                style={{ flex: 1 }}
+                style={{ flex: 1, color: "black" }}
                 onChangeText={(text) => setProdName(text)}
                 placeholder="Product name"
                 placeholderTextColor={"#414141"}
@@ -306,7 +306,7 @@ const suppliers = () => {
             </View>
             <View style={[styles.inputs, { marginVertical: 10 }]}>
               <TextInput
-                style={{ flex: 1 }}
+                style={{ flex: 1, color: "black" }}
                 onChangeText={(text) => setSupPhone(text)}
                 placeholder="Phone"
                 placeholderTextColor={"#414141"}
