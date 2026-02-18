@@ -47,7 +47,9 @@ const root = () => {
       }
     };
     async function getShops() {
-      await update_tokens();
+      if (netinfo.isConnected == true) {
+        await update_tokens();
+      }
       // check sub_ status
       const status = await subStatus();
       // await AsyncStorage.removeItem("shops");
