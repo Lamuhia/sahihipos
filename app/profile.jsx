@@ -26,6 +26,7 @@ import {
   sync_sales,
   sync_shops,
   sync_suppliers,
+  update_tokens,
 } from "../apiCalls/calls";
 import { useNetInfo } from "@react-native-community/netinfo";
 import {
@@ -119,6 +120,7 @@ const profile = () => {
   const logout = async () => {
     try {
       if (netinfo.isConnected == true) {
+        await update_tokens();
         await syncdata(flushAsync);
 
         // await showTables();
@@ -135,6 +137,8 @@ const profile = () => {
     try {
       if (netinfo.isConnected == true) {
         try {
+          // update tokens
+          await update_tokens();
           // sync data
           await sync_products();
           await sync_sales();
