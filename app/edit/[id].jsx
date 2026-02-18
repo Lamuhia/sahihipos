@@ -9,8 +9,8 @@ import {
   TextInput,
   Pressable,
 } from "react-native";
-import React, { useEffect, useState } from "react";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import React, { useCallback, useEffect, useState } from "react";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "@expo/vector-icons";
 import {
@@ -30,26 +30,68 @@ const editProduct = () => {
   const [bp, setBp] = useState("");
   const [stock, setStock] = useState("");
   const [des, setDes] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    const loadProduct = async () => {
-      // get product
-      const prod = await getProductDB(id);
-      console.log("This product", prod);
+  useFocusEffect(
+    useCallback(() => {
+      let isActive = true;
+      if (loading) return;
 
-      if (prod) {
-        setProduct(prod);
-        setBp(prod.buying_price);
-        setDes(prod.description);
-        setName(prod.name);
-        setSp(prod.selling_price);
-        setStock(prod.stock);
-      } else {
-        setProduct({});
-      }
-    };
-    loadProduct();
-  }, []);
+      const loadProduct = async () => {
+        if (!id) return;
+        // get product
+        const prod = await getProductDB(id);
+        console.log("This product", prod);
+
+        try {
+          setLoading(true);
+          if (prod) {
+            if (isActive == true) {
+              setProduct(prod);
+              setBp(prod.buying_price);
+              setDes(prod.description);
+              setName(prod.name);
+              setSp(prod.selling_price);
+              setStock(prod.stock);
+            }
+          } else {
+            if (isActive) {
+              setProduct({});
+            }
+          }
+        } catch (error) {
+          Alert.alert("", error);
+        } finally {
+          setLoading(false);
+        }
+      };
+      loadProduct();
+
+      return () => {
+        isActive = false;
+      };
+    }, [id]),
+  );
+
+  // useEffect(() => {
+  //   const loadProduct = async () => {
+  //     // get product
+  //     const prod = await getProductDB(id);
+  //     console.log("This product", prod);
+
+  //     if (prod) {
+  //       setProduct(prod);
+  //       setBp(prod.buying_price);
+  //       setDes(prod.description);
+  //       setName(prod.name);
+  //       setSp(prod.selling_price);
+  //       setStock(prod.stock);
+  //     } else {
+  //       setProduct({});
+  //     }
+  //   };
+  //   loadProduct();
+  // }, []);
 
   const updateProduct = async () => {
     console.log(name, bp, sp, stock, des);

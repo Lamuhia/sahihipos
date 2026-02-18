@@ -91,7 +91,7 @@ const products = () => {
               width: "100%",
               height: 40,
               justifyContent: "space-between",
-              // backgroundColor: "#FAFAFA",
+              backgroundColor: "#FAFAFA",
               marginVertical: 10,
             }}
           >
