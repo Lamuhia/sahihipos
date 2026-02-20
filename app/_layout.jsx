@@ -186,28 +186,42 @@ const _layout = () => {
           screenOptions={{
             headerShown: true,
             headerStyle: { backgroundColor: "#1b2126" },
-            headerTintColor: "#09C398",
+            headerTintColor: "#fafafa",
             headerTitleStyle: { fontFamily: "PaytoneOne_400Regular" },
+            headerTitle: () => (
+              <Text
+                style={{
+                  color: "#09C398",
+                  fontFamily: "PaytoneOne_400Regular",
+                  fontSize: 24,
+                }}
+              >
+                sahihi
+                <Text
+                  style={{
+                    color: "#fff",
+                    fontFamily: "PaytoneOne_400Regular",
+                    fontSize: 24,
+                  }}
+                >
+                  -POS
+                </Text>
+              </Text>
+            ),
           }}
         >
           <Stack.Screen name="index" options={{ headerShown: false }} />
-          <Stack.Screen name="addshop" options={{ title: "Add shop" }} />
+          <Stack.Screen name="addshop" />
 
-          <Stack.Screen
-            name="(shop)/[id]"
-            options={{ headerShown: false, title: "My-Duka" }}
-          />
+          <Stack.Screen name="(shop)/[id]" options={{ headerShown: false }} />
           <Stack.Screen
             name="addproduct/[id]"
-            options={{ title: "Add Product" }}
+            options={{ headerShown: false }}
           />
-          <Stack.Screen name="edit/[id]" options={{ title: "Edit Product" }} />
+          <Stack.Screen name="edit/[id]" options={{ headerShown: true }} />
           {/* <Stack.Screen name="editSale/[id]" options={{ title: "Myduka" }} /> */}
-          <Stack.Screen name="editShop/[id]" options={{ title: "Myduka" }} />
-          <Stack.Screen
-            name="(auth)"
-            options={{ title: "My-Duka", headerShown: false }}
-          />
+          <Stack.Screen name="editShop/[id]" options={{ headerShown: true }} />
+          <Stack.Screen name="(auth)" options={{ headerShown: false }} />
           <Stack.Screen
             name="root"
             options={{
@@ -219,14 +233,12 @@ const _layout = () => {
                   size={24}
                 />
               ),
-              title: "My-Duka",
             }}
           />
 
           <Stack.Screen
             name="subscription"
             options={{
-              title: "My-Duka",
               headerShown: true,
               headerBackVisible: false,
               headerRight: () => (
@@ -242,28 +254,13 @@ const _layout = () => {
           />
           <Stack.Screen
             name="stockalerts/[id]"
-            options={{ title: "My-Duka", headerShown: true }}
+            options={{ headerShown: true }}
           />
-          <Stack.Screen
-            name="sales/[id]"
-            options={{ title: "My-Duka", headerShown: true }}
-          />
-          <Stack.Screen
-            name="receipt/[id]"
-            options={{ title: "My-Duka", headerShown: true }}
-          />
-          <Stack.Screen
-            name="profile"
-            options={{ title: "My-Duka", headerShown: false }}
-          />
-          <Stack.Screen
-            name="expenses"
-            options={{ title: "My-Duka", headerShown: true }}
-          />
-          <Stack.Screen
-            name="suppliers"
-            options={{ title: "My-Duka", headerShown: true }}
-          />
+          <Stack.Screen name="sales/[id]" options={{ headerShown: true }} />
+          <Stack.Screen name="receipt/[id]" options={{ headerShown: true }} />
+          <Stack.Screen name="profile" options={{ headerShown: false }} />
+          <Stack.Screen name="expenses" options={{ headerShown: true }} />
+          <Stack.Screen name="suppliers" options={{ headerShown: true }} />
         </Stack>
       </SafeLayout>
     </>

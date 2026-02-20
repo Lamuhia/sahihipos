@@ -19,6 +19,7 @@ import { AddToCart, getProducts, loadShops } from "../../../Db/queries";
 
 import logo from "../../../assets/logonotfound.png";
 import { getAllDBproducts, getDBproducts, getDBshops } from "../../../Db/sqlDB";
+import Toast from "react-native-toast-message";
 
 const products = () => {
   const router = useRouter();
@@ -160,6 +161,7 @@ const products = () => {
           </Pressable>
         </View>
       )}
+      <Toast />
     </SafeLayout>
   );
 };

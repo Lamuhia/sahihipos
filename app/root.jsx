@@ -30,8 +30,10 @@ const Shop = () => {
   useFocusEffect(
     useCallback(() => {
       async function getShops() {
-        const loadedshops = await getDBshops();
-        const alloadedshops = await getAllDBshops();
+        const [loadedshops, alloadedshops] = await Promise.all([
+          getDBshops(),
+          getAllDBshops(),
+        ]);
         // console.log("valid shops", loadedshops);
         setShops(loadedshops);
         setallShops(alloadedshops);

@@ -8,6 +8,7 @@ import {
   getSaleItems,
   GetValidShopSales,
 } from "./sqlDB";
+import Toast from "react-native-toast-message";
 
 export const get_access = async () => {
   const tokens = await AsyncStorage.getItem("tokens");
@@ -100,6 +101,12 @@ export const AddToCart = async (product, cartId) => {
       }
     });
     console.log(newCart);
+    Toast.show({
+      type: "success",
+      text1: `${product.name} added to cart`,
+      position: "bottom",
+      visibilityTime: 1000,
+    });
     // save cart
     await AsyncStorage.setItem("cart", JSON.stringify(cartlistUpdate));
   } else {
@@ -113,6 +120,12 @@ export const AddToCart = async (product, cartId) => {
     };
     const newCart = { cartId: String(cartId), items: [item] };
     await AsyncStorage.setItem("cart", JSON.stringify([...allcarts, newCart]));
+    Toast.show({
+      type: "success",
+      text1: `${product.name} added to cart`,
+      position: "bottom",
+      visibilityTime: 1000,
+    });
   }
 };
 
@@ -138,6 +151,13 @@ export const RemoveFromCart = async (product, cartId) => {
       })
       .filter(Boolean);
     console.log("updatedCarts: ", updatedCarts);
+    Toast.show({
+      type: "info",
+      text1: "removed",
+      text2: `removed ${product.name} from cart`,
+      position: "bottom",
+      visibilityTime: 1500,
+    });
     await AsyncStorage.setItem("cart", JSON.stringify(updatedCarts));
   } else {
     Alert.alert("Error", "could not find carts");
@@ -159,7 +179,16 @@ export const updateQuantity = async (id, change, cartId) => {
           const newQty = item.quantity + change;
 
           // Remove if quantity ≤ 0
-          if (newQty <= 0) return null;
+          if (newQty <= 0) {
+            Toast.show({
+              type: "info",
+              text1: "removed",
+              text2: `removed ${item.name} from cart`,
+              position: "bottom",
+              visibilityTime: 1500,
+            });
+            return null;
+          }
 
           // Prevent exceeding stock
           if (newQty > product.stock) {
@@ -200,6 +229,12 @@ export const clearCart = async (cartId) => {
     })
     .filter(Boolean);
   await AsyncStorage.setItem("cart", JSON.stringify(newCarts));
+  Toast.show({
+    text1: "Cart cleared",
+    position: "bottom",
+    visibilityTime: 1500,
+    type: "info",
+  });
 };
 
 export const cartTotal = async (shopId) => {

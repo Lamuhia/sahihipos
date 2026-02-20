@@ -1,4 +1,5 @@
 import {
+  Alert,
   Modal,
   Pressable,
   StyleSheet,
@@ -6,7 +7,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import SafeLayout from "../components/SafeLayout";
 // import { useFonts } from "expo-font";
 import {
@@ -16,41 +17,75 @@ import {
   Montserrat_600SemiBold,
   Montserrat_700Bold,
 } from "@expo-google-fonts/montserrat";
-import { check_sub_status, sub_activation } from "../apiCalls/calls";
+import {
+  check_sub_status,
+  sub_activation,
+  update_tokens,
+} from "../apiCalls/calls";
 import {
   Poppins_300Light,
+  Poppins_400Regular,
+  Poppins_500Medium,
+  Poppins_700Bold,
   Poppins_800ExtraBold,
 } from "@expo-google-fonts/poppins";
 import { get_access } from "../Db/queries";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
+import Toast from "react-native-toast-message";
+import { useNetInfo } from "@react-native-community/netinfo";
 
 const subscription = () => {
   const [phone, setPhone] = useState();
   const [visible, setVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [subPackage, setSubPackage] = useState("");
   const router = useRouter();
+  const netinfo = useNetInfo();
   const [fontsLoaded] = useFonts({
     Montserrat_900Black,
     Montserrat_600SemiBold,
     Montserrat_400Regular,
     Montserrat_700Bold,
   });
-  useEffect(() => {
-    const subStatus = async () => {
-      const subscription = await check_sub_status(await get_access());
+  useFocusEffect(
+    useCallback(() => {
+      const subStatus = async () => {
+        await update_tokens();
+        const subscription = await check_sub_status(await get_access());
 
-      if (subscription == true) {
-        router.replace("root/");
+        if (subscription == true) {
+          router.replace("root/");
+        } else {
+          router.canGoBack(false);
+        }
+      };
+      subStatus();
+    }, []),
+  );
+
+  const check = async () => {
+    try {
+      if (netinfo.isConnected == true) {
+        const status = await check_sub_status(await get_access());
+        if (status === true) {
+          router.replace("root");
+        } else {
+          Alert.alert(
+            "Failed",
+            "Subscription was not activated. If you've already paid, Please call or WhatsApp 0115314375 for assistance.",
+          );
+        }
       } else {
-        router.canGoBack(false);
+        Toast.show({
+          type: "error",
+          text1: "Connect to the internet to activate",
+          position: "top",
+        });
       }
-    };
-    subStatus();
-  }, []);
-
-  if (!fontsLoaded) {
-    return <Text>Loading font...</Text>;
-  }
+    } catch (error) {
+      Alert.alert(error);
+    }
+  };
 
   return (
     <SafeLayout style={{ alignItems: "center" }}>
@@ -68,7 +103,42 @@ const subscription = () => {
 
             <Text>Account Number: 0115314375</Text>
 
-            <TextInput
+            <Text
+              style={{
+                width: "80%",
+                fontFamily: "Poppins_500Medium",
+                textAlign: "center",
+              }}
+            >
+              Pay{" "}
+              {subPackage === "daily"
+                ? "kES 20"
+                : subPackage === "weekly"
+                  ? "KES 100"
+                  : "KES 300"}{" "}
+              then send the payment details to +254 115314375 to be
+              reconnected{" "}
+            </Text>
+
+            <Pressable
+              style={styles.btn}
+              onPress={() => {
+                Toast.show({
+                  type: "info",
+                  text1: "Checking...",
+                  position: "top",
+                });
+                setVisible(false);
+                setLoading(true);
+                check();
+              }}
+            >
+              <Text style={{ fontFamily: "Poppins_500Medium" }}>
+                Confirm subscription
+              </Text>
+            </Pressable>
+
+            {/* <TextInput
               onChangeText={(text) => setPhone(text)}
               style={[styles.input]}
               placeholder="eg. 0712345678"
@@ -87,16 +157,14 @@ const subscription = () => {
               >
                 Send Prompt
               </Text>
-            </Pressable>
+            </Pressable> */}
           </View>
         </View>
       </Modal>
       <View style={styles.container}>
         <View>
-          <Text style={{ ...styles.title, fontFamily: "Montserrat_900Black" }}>
-            Subscription
-          </Text>
-          <Text style={{ fontFamily: "Montserrat_400Regular" }}>
+          <Text style={{ ...styles.title }}>Subscription</Text>
+          <Text style={{ fontFamily: "Poppins_400Regular" }}>
             Choose your desired package to continue
           </Text>
         </View>
@@ -135,7 +203,7 @@ const subscription = () => {
           <View style={styles.row}>
             <Text>KES</Text>
             <Text style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 24 }}>
-              30
+              20
             </Text>
             <Text>/=</Text>
           </View>
@@ -262,7 +330,7 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   modalTitle: {
-    fontFamily: "Montserrat_700Bold",
+    fontFamily: "Poppins_700Bold",
     fontSize: 18,
   },
   input: {
@@ -272,7 +340,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#f0f0f0ff",
     width: "80%",
     padding: 10,
-    fontFamily: "Montserrat_600SemiBold",
+    fontFamily: "Poppins_500Medium",
   },
   container: {
     flex: 1,
@@ -281,7 +349,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   title: {
-    // fontFamily: "myfont",
+    fontFamily: "Poppins_800ExtraBold",
     fontSize: 30,
     // fontWeight: "900",
     // width: 200,

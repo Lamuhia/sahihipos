@@ -52,6 +52,7 @@ const profile = () => {
   const [products, setProducts] = useState(0);
   const [subData, setSubData] = useState({});
   const [daysLeft, setDaysLeft] = useState(0);
+  const [loading, setLoading] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -109,22 +110,31 @@ const profile = () => {
   };
 
   const syncdata = async (clearasync) => {
-    await sync_products();
-    await sync_sales();
-    await sync_shops();
-    await sync_expenses();
-    await sync_suppliers();
-    await clearasync();
+    await Promise.allSettled([
+      sync_products(),
+      sync_sales(),
+      sync_shops(),
+      sync_expenses(),
+      sync_suppliers(),
+      clearasync(),
+    ]);
   };
 
   const logout = async () => {
     try {
       if (netinfo.isConnected == true) {
-        await update_tokens();
-        await syncdata(flushAsync);
+        try {
+          setLoading(true);
+          await update_tokens();
+          await syncdata(flushAsync);
 
-        // await showTables();
-        router.replace("login/");
+          // await showTables();
+          router.replace("login/");
+        } catch (error) {
+          Alert.alert("", error);
+        } finally {
+          setLoading(false);
+        }
       } else {
         Alert.alert("Network Error", "You need to be online to logout");
       }
@@ -196,7 +206,7 @@ const profile = () => {
     }
   };
 
-  return (
+  return loading == false ? (
     <SafeLayout
       style={{
         flex: 1,
@@ -1178,6 +1188,10 @@ const profile = () => {
         </Pressable>
       </ScrollView>
     </SafeLayout>
+  ) : (
+    <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+      <Text>Loading...</Text>
+    </View>
   );
 };
 

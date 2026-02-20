@@ -99,9 +99,9 @@ const editProduct = () => {
     if (name && bp && sp && stock && des) {
       //
       await editProductDB(name, des, bp, sp, sp - bp, stock, id, 0, 0);
-      Alert.alert("product updated successfully");
+      Alert.alert("", "product updated successfully");
     } else {
-      Alert.alert("some fields are missing");
+      Alert.alert("", "some fields are missing");
     }
   };
 

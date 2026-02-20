@@ -32,6 +32,7 @@ import {
   Poppins_600SemiBold,
   Poppins_700Bold,
 } from "@expo-google-fonts/poppins";
+import Toast from "react-native-toast-message";
 
 const cart = () => {
   const { id } = useLocalSearchParams();
@@ -500,24 +501,47 @@ const cart = () => {
             <></>
           )}
         </View>
-
-        <FlatList
-          data={cart}
-          keyExtractor={(item) => item.id}
-          nestedScrollEnabled={true}
-          showsVerticalScrollIndicator={false}
-          renderItem={({ item }) => (
-            <CartCard
-              name={item.name}
-              price={item.price}
-              total={item.quantity * item.price}
-              quantity={item.quantity}
-              increament={() => handleChangeQty(String(item.id), +1, id)}
-              decreament={() => handleChangeQty(String(item.id), -1, id)}
-              close={() => RemoveFromCart(item, id)}
-            ></CartCard>
+        <View style={{ flex: 1 }}>
+          {cLength > 0 ? (
+            <FlatList
+              data={cart}
+              keyExtractor={(item) => item.id}
+              nestedScrollEnabled={true}
+              showsVerticalScrollIndicator={false}
+              renderItem={({ item }) => (
+                <CartCard
+                  name={item.name}
+                  price={item.price}
+                  total={item.quantity * item.price}
+                  quantity={item.quantity}
+                  increament={() => handleChangeQty(String(item.id), +1, id)}
+                  decreament={() => handleChangeQty(String(item.id), -1, id)}
+                  close={() => RemoveFromCart(item, id)}
+                ></CartCard>
+              )}
+            />
+          ) : (
+            <View
+              style={{
+                flex: 1,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Ionicons name="cart-outline" size={50} />
+              <Text
+                style={{
+                  width: "60%",
+                  textAlign: "center",
+                  fontFamily: "Poppins_500Medium",
+                }}
+              >
+                You have an empty cart. Add Items to make a sale
+              </Text>
+            </View>
           )}
-        />
+        </View>
+
         {cLength > 0 ? (
           <Pressable
             onPress={() =>
@@ -541,6 +565,7 @@ const cart = () => {
           <></>
         )}
       </View>
+      <Toast />
     </SafeLayout>
   );
 };

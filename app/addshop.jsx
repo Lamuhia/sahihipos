@@ -29,7 +29,7 @@ const Addshop = () => {
   useEffect(() => {
     async function getShops() {
       const loadedshops = await loadShops();
-      console.log(await AsyncStorage.getItem("shops"));
+      // console.log(await AsyncStorage.getItem("shops"));
       setShops(loadedshops);
     }
     getShops();

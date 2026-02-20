@@ -6,6 +6,7 @@ import { StockAlerts } from "../../Db/queries";
 import { Ionicons } from "@expo/vector-icons";
 import ProductCard from "../../components/ProductCard";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { Poppins_400Regular } from "@expo-google-fonts/poppins";
 
 export default function stockalerts() {
   const { id } = useLocalSearchParams();
@@ -46,66 +47,90 @@ export default function stockalerts() {
 
   return (
     <SafeLayout edges={["left"]}>
-      <FlatList
-        data={products}
-        keyExtractor={(item) => item.id}
-        showsVerticalScrollIndicator={false}
-        ListHeaderComponent={() => (
-          <>
-            <View
-              style={{
-                width: "100%",
-                paddingVertical: 20,
-                paddingHorizontal: 10,
-              }}
-            >
-              <View style={{ flexDirection: "row" }}>
-                <Text style={{ ...styles.title, flex: 1 }}>Stock Alerts</Text>
-                <Ionicons
-                  name="warning-outline"
-                  color={"#b80202ff"}
-                  size={32}
-                />
-              </View>
+      {products.length > 0 ? (
+        <FlatList
+          data={products}
+          keyExtractor={(item) => item.id}
+          showsVerticalScrollIndicator={false}
+          ListHeaderComponent={() => (
+            <>
+              <View
+                style={{
+                  width: "100%",
+                  paddingVertical: 20,
+                  paddingHorizontal: 10,
+                }}
+              >
+                <View style={{ flexDirection: "row" }}>
+                  <Text style={{ ...styles.title, flex: 1 }}>Stock Alerts</Text>
+                  <Ionicons
+                    name="warning-outline"
+                    color={"#b80202ff"}
+                    size={32}
+                  />
+                </View>
 
-              <Text style={styles.desc}>
-                Showing products less than 10 in stock
-              </Text>
-            </View>
-          </>
-        )}
-        renderItem={({ item }) => (
-          <View style={styles.card}>
-            <View
-              style={{ flexDirection: "row", alignItems: "center", gap: 20 }}
-            >
-              <View style={styles.bt}></View>
-              <View>
-                <Text
-                  style={{
-                    fontSize: 18,
-                    fontFamily: "Poppins_600SemiBold",
-                  }}
-                >
-                  {item.name}
+                <Text style={styles.desc}>
+                  Showing products less than 10 in stock
                 </Text>
-                <Text style={{ fontSize: 14 }}>{item.stock} left in stock</Text>
               </View>
+            </>
+          )}
+          renderItem={({ item }) => (
+            <View style={styles.card}>
+              <View
+                style={{ flexDirection: "row", alignItems: "center", gap: 20 }}
+              >
+                <View style={styles.bt}></View>
+                <View>
+                  <Text
+                    style={{
+                      fontSize: 18,
+                      fontFamily: "Poppins_600SemiBold",
+                    }}
+                  >
+                    {item.name}
+                  </Text>
+                  <Text style={{ fontSize: 14 }}>
+                    {item.stock} left in stock
+                  </Text>
+                </View>
+              </View>
+              <Pressable
+                onPress={() =>
+                  router.push({
+                    pathname: "edit/[id]/",
+                    params: { id: String(item.id) },
+                  })
+                }
+                style={({ pressed }) => [styles.btn, pressed && styles.pressed]}
+              >
+                <Ionicons name="create-outline" size={20} />
+              </Pressable>
             </View>
-            <Pressable
-              onPress={() =>
-                router.push({
-                  pathname: "edit/[id]/",
-                  params: { id: String(item.id) },
-                })
-              }
-              style={({ pressed }) => [styles.btn, pressed && styles.pressed]}
-            >
-              <Ionicons name="create-outline" size={20} />
-            </Pressable>
-          </View>
-        )}
-      />
+          )}
+        />
+      ) : (
+        <View
+          style={{
+            flex: 1,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Ionicons name="checkmark-circle" color={"#09C398"} size={100} />
+          <Text
+            style={{
+              width: "60%",
+              textAlign: "center",
+              fontFamily: "Poppins_400Regular",
+            }}
+          >
+            You are not low on stock. Products that are less than 10 instock
+            will be displayed here
+          </Text>
+        </View>
+      )}
     </SafeLayout>
   );
 }

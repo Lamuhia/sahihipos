@@ -227,7 +227,7 @@ const EditShop = () => {
                 color: "#fff",
               }}
             >
-              Create shop
+              Update shop
             </Text>
           </Pressable>
         </View>

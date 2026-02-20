@@ -260,7 +260,7 @@ const dashboard = () => {
               title={`ksh ${Number(totalSales).toLocaleString()}`}
               iconColor={"#A32424"}
               circleColor={"#F5B7B7"}
-              footer={`${saleCount} Transactions today`}
+              footer={`${saleCount} Transactions ${filter}`}
               press={() =>
                 router.push({ pathname: "sales/[id]", params: { id: id } })
               }
@@ -271,7 +271,7 @@ const dashboard = () => {
               title={`ksh ${Number(totalProfits).toLocaleString()}`}
               iconColor={"#00C3D0"}
               circleColor={"#CDEDEF"}
-              footer="today's profits"
+              footer={`${filter}'s profits`}
             ></DashCard>
             <DashCard
               name="Products"
