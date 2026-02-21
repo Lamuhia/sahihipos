@@ -282,7 +282,7 @@ const editProduct = () => {
                 style={styles.textArea}
                 multiline={true}
                 numberOfLines={7}
-                placeholder="description (optional)..."
+                placeholder="description..."
                 placeholderTextColor={"#414141"}
                 textAlignVertical="top"
                 value={product.description}

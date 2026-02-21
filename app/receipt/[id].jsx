@@ -103,13 +103,12 @@ const receipt = () => {
           </Text>
         </View>
         <View style={styles.footer}>
-          <Text>powerd by My-Duka POS</Text>
+          <Text style={{ fontSize: 10 }}>powerd by sahihi-POS</Text>
         </View>
       </View>
-      <Pressable style={styles.btn}>
-        <Ionicons name="download-outline" size={24} color={"#fafafa"} />
-        <Text style={{ color: "#fafafa" }}>Download Receipt</Text>
-      </Pressable>
+      <Text style={{ color: "#4141", fontFamily: "Poppins_500Medium" }}>
+        Screen shot the receipt and send it to the customer
+      </Text>
     </SafeLayout>
   );
 };

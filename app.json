@@ -2,7 +2,7 @@
   "expo": {
     "scheme": "mobile-duka-scheme",
     "name": "sahihi-pos",
-    "slug": "sahihi-pos",
+    "slug": "mobile-duka",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/biglogo.png",
@@ -27,12 +27,18 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": ["expo-router", "expo-font", "expo-sqlite"],
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-sqlite",
+      "expo-notifications"
+    ],
     "extra": {
       "router": {},
       "eas": {
         "projectId": "a27418c1-161d-4c36-8256-a900d62046bc"
       }
-    }
+    },
+    "owner": "adenmuhia"
   }
 }

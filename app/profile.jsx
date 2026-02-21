@@ -174,8 +174,8 @@ const profile = () => {
     }
   };
 
-  const instagramProfileUrl = "https://www.instagram.com/m.uhia__/";
-  const tiktokProfileUrl = "tiktok://user/muhi.a_";
+  const instagramProfileUrl = "instagram://user?username=m.uhia__";
+  const tiktokProfileUrl = "https://www.tiktok.com/muhi.a_";
 
   const openInstagram = async () => {
     try {
@@ -624,7 +624,7 @@ const profile = () => {
             </Pressable>
             <Pressable
               onPress={() => {
-                Linking.openURL("mailto:adenmuhia1@gmail.com");
+                Linking.openURL("mailto:support@mypocketduka.com");
               }}
               style={{
                 width: "90%",

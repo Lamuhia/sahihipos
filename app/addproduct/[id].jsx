@@ -240,7 +240,7 @@ const AddProduct = () => {
                 placeholderTextColor={"#414141"}
                 multiline={true}
                 numberOfLines={7}
-                placeholder="description (optional)..."
+                placeholder="description..."
                 textAlignVertical="top"
                 value={des}
                 onChangeText={setDes}

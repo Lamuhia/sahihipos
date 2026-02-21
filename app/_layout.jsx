@@ -27,6 +27,8 @@ import {
 } from "@expo-google-fonts/poppins";
 import { FlushDB, initDB } from "../Db/sqlDB";
 import { useNetInfo } from "@react-native-community/netinfo";
+import * as Notifications from "expo-notifications";
+import { Platform } from "react-native";
 
 const _layout = () => {
   const [visible, setVisible] = useState(false);
@@ -42,6 +44,16 @@ const _layout = () => {
   });
 
   useEffect(() => {
+    const setupNotifications = async () => {
+      if (Platform.OS === "android") {
+        await Notifications.setNotificationChannelAsync("default", {
+          name: "default",
+          importance: Notifications.AndroidImportance.HIGH,
+        });
+      }
+    };
+
+    setupNotifications();
     // load db
     initDB();
     // FlushDB();
@@ -216,7 +228,7 @@ const _layout = () => {
           <Stack.Screen name="(shop)/[id]" options={{ headerShown: false }} />
           <Stack.Screen
             name="addproduct/[id]"
-            options={{ headerShown: false }}
+            options={{ headerShown: true }}
           />
           <Stack.Screen name="edit/[id]" options={{ headerShown: true }} />
           {/* <Stack.Screen name="editSale/[id]" options={{ title: "Myduka" }} /> */}

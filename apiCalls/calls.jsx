@@ -662,12 +662,19 @@ export const sync_products = async () => {
 
 export const load_user_data = async () => {
   // get users shops, sales, products from backend
+  const [shops, sales, products, expenses, suppliers] = await Promise.all([
+    get_shops(),
+    get_sales(),
+    get_products(),
+    get_expenses(),
+    get_suppliers(),
+  ]);
 
-  const shops = await get_shops();
-  const sales = await get_sales();
-  const products = await get_products();
-  const expenses = await get_expenses();
-  const suppliers = await get_suppliers();
+  // const shops = await get_shops();
+  // const sales = await get_sales();
+  // const products = await get_products();
+  // const expenses = await get_expenses();
+  // const suppliers = await get_suppliers();
 
   // avoid overighting Supplires
   const asncsup = (await AsyncStorage.getItem("suppliers"))
