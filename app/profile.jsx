@@ -540,7 +540,7 @@ const profile = () => {
                 </Text>
               </View>
             </View>
-            <Pressable
+            {/* <Pressable
               style={{
                 width: "100%",
                 height: 40,
@@ -555,7 +555,7 @@ const profile = () => {
               <Text style={{ color: "#fff", fontFamily: "Poppins_500Medium" }}>
                 Renew
               </Text>
-            </Pressable>
+            </Pressable> */}
           </View>
         </Pressable>
       </Modal>

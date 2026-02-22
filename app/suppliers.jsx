@@ -7,6 +7,8 @@ import {
   TextInput,
   Modal,
   Alert,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native";
 import SafeLayout from "../components/SafeLayout";
 import { Ionicons } from "@expo/vector-icons";
@@ -119,219 +121,224 @@ const suppliers = () => {
   };
 
   return (
-    <SafeLayout>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: 5,
-          marginTop: 10,
-        }}
-      >
-        <View>
-          <Text style={styles.title}> Suppliers </Text>
-        </View>
-        <View style={{ alignItems: "center", justifyContent: "center" }}>
-          <Pressable
-            onPress={() => setVisible(true)}
-            style={({ pressed }) => [styles.btn, pressed && styles.pressed]}
-          >
-            <Ionicons name="add" size={24} color={"#fff"} />
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: "Poppins_600SemiBold",
-                textAlignVertical: "top",
-                color: "#fff",
-              }}
-            >
-              {/* <Ionicons name={props.icon} size={20} style={{ marginRight: 3 }} /> */}
-              Add new
-            </Text>
-          </Pressable>
-        </View>
-      </View>
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          width: "100%",
-          height: 40,
-          justifyContent: "space-between",
-          backgroundColor: "#FAFAFA",
-          marginVertical: 10,
-        }}
-      >
-        <TextInput
-          style={{ flex: 1, color: "black" }}
-          placeholder="Search product name..."
-          placeholderTextColor={"#414141"}
-          onChangeText={(text) => setSearch(text)}
-        ></TextInput>
+    <KeyboardAvoidingView
+      style={{ width: "100%", flex: 1, backgroundColor: "#ddd" }}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
+      <SafeLayout>
         <View
           style={{
-            backgroundColor: "#363636",
+            flexDirection: "row",
+            justifyContent: "space-between",
             alignItems: "center",
-            justifyContent: "center",
-            height: "100%",
-            width: 40,
+            padding: 5,
+            marginTop: 10,
           }}
         >
-          <Ionicons name="search" size={20} color={"#fff"} />
-        </View>
-      </View>
-      <FlatList
-        data={filterd}
-        keyExtractor={(item) => item.supplier_id}
-        renderItem={({ item }) => (
-          <View style={styles.card}>
-            <View style={styles.row}>
-              <View
-                style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: 50,
-                  backgroundColor: "#2EC4B6",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <Text style={{ fontSize: 12, color: "#fff" }}>
-                  {String(item.name).charAt(0)}
-                </Text>
-              </View>
-              <View style={styles.col}>
-                <Text style={{ ...styles.title, fontSize: 14 }}>
-                  {item.name}
-                </Text>
-                <Text
-                  style={{ ...styles.desc, fontSize: 12, color: "#434343" }}
-                >
-                  {item.product_name}
-                </Text>
-              </View>
-            </View>
-            <View style={styles.row}>
-              <Text style={{ ...styles.desc, fontSize: 12 }}>
-                {item.phone_number}
-              </Text>
-              <Pressable
-                onPress={() => {
-                  Alert.alert(
-                    "Delete",
-                    "Are you sure you want to delete this Supplier?",
-                    [
-                      {
-                        text: "Cancel",
-                        onPress: () => null,
-                        style: "cancel",
-                      },
-                      {
-                        text: "Delete",
-                        onPress: () => {
-                          deleteSupplier(item.supplier_id);
-                        },
-                        style: "destructive",
-                      },
-                    ],
-                  );
-                }}
-              >
-                <Ionicons name="trash-bin" size={24} />
-              </Pressable>
-            </View>
+          <View>
+            <Text style={styles.title}> Suppliers </Text>
           </View>
-        )}
-      />
-
-      <Modal
-        onRequestClose={() => setVisible(false)}
-        visible={visible}
-        transparent={true}
-      >
-        <Pressable
+          <View style={{ alignItems: "center", justifyContent: "center" }}>
+            <Pressable
+              onPress={() => setVisible(true)}
+              style={({ pressed }) => [styles.btn, pressed && styles.pressed]}
+            >
+              <Ionicons name="add" size={24} color={"#fff"} />
+              <Text
+                style={{
+                  fontSize: 13,
+                  fontFamily: "Poppins_600SemiBold",
+                  textAlignVertical: "top",
+                  color: "#fff",
+                }}
+              >
+                {/* <Ionicons name={props.icon} size={20} style={{ marginRight: 3 }} /> */}
+                Add new
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+        <View
           style={{
-            flex: 1,
-            width: "100%",
+            flexDirection: "row",
             alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: "#0000005e",
+            width: "100%",
+            height: 40,
+            justifyContent: "space-between",
+            backgroundColor: "#FAFAFA",
+            marginVertical: 10,
           }}
         >
+          <TextInput
+            style={{ flex: 1, color: "black" }}
+            placeholder="Search product name..."
+            placeholderTextColor={"#414141"}
+            onChangeText={(text) => setSearch(text)}
+          ></TextInput>
           <View
             style={{
-              backgroundColor: "#fff",
-              borderRadius: 20,
-              width: "90%",
-              paddingHorizontal: 10,
-              paddingVertical: 20,
+              backgroundColor: "#363636",
               alignItems: "center",
+              justifyContent: "center",
+              height: "100%",
+              width: 40,
+            }}
+          >
+            <Ionicons name="search" size={20} color={"#fff"} />
+          </View>
+        </View>
+        <FlatList
+          data={filterd}
+          keyExtractor={(item) => item.supplier_id}
+          renderItem={({ item }) => (
+            <View style={styles.card}>
+              <View style={styles.row}>
+                <View
+                  style={{
+                    width: 30,
+                    height: 30,
+                    borderRadius: 50,
+                    backgroundColor: "#2EC4B6",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Text style={{ fontSize: 12, color: "#fff" }}>
+                    {String(item.name).charAt(0)}
+                  </Text>
+                </View>
+                <View style={styles.col}>
+                  <Text style={{ ...styles.title, fontSize: 14 }}>
+                    {item.name}
+                  </Text>
+                  <Text
+                    style={{ ...styles.desc, fontSize: 12, color: "#434343" }}
+                  >
+                    {item.product_name}
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.row}>
+                <Text style={{ ...styles.desc, fontSize: 12 }}>
+                  {item.phone_number}
+                </Text>
+                <Pressable
+                  onPress={() => {
+                    Alert.alert(
+                      "Delete",
+                      "Are you sure you want to delete this Supplier?",
+                      [
+                        {
+                          text: "Cancel",
+                          onPress: () => null,
+                          style: "cancel",
+                        },
+                        {
+                          text: "Delete",
+                          onPress: () => {
+                            deleteSupplier(item.supplier_id);
+                          },
+                          style: "destructive",
+                        },
+                      ],
+                    );
+                  }}
+                >
+                  <Ionicons name="trash-bin" size={24} />
+                </Pressable>
+              </View>
+            </View>
+          )}
+        />
+
+        <Modal
+          onRequestClose={() => setVisible(false)}
+          visible={visible}
+          transparent={true}
+        >
+          <Pressable
+            style={{
+              flex: 1,
+              width: "100%",
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: "#0000005e",
             }}
           >
             <View
               style={{
+                backgroundColor: "#fff",
+                borderRadius: 20,
                 width: "90%",
-                alignItems: "flex-start",
-                justifyContent: "space-between",
-                marginVertical: 10,
-                flexDirection: "row",
+                paddingHorizontal: 10,
+                paddingVertical: 20,
+                alignItems: "center",
               }}
             >
-              <View>
-                <Text style={styles.title}>Add Supplier</Text>
-                <Text style={styles.desc}>Save supplier contact</Text>
-              </View>
-              <Pressable onPress={() => setVisible(false)}>
-                <Ionicons name="close" size={24} />
-              </Pressable>
-            </View>
-
-            <View style={[styles.inputs, { marginVertical: 10 }]}>
-              <TextInput
-                style={{ flex: 1, color: "black" }}
-                onChangeText={(text) => setSupName(text)}
-                placeholder="Supplier name"
-                placeholderTextColor={"#414141"}
-              ></TextInput>
-            </View>
-
-            <View style={[styles.inputs, { marginVertical: 10 }]}>
-              <TextInput
-                style={{ flex: 1, color: "black" }}
-                onChangeText={(text) => setProdName(text)}
-                placeholder="Product name"
-                placeholderTextColor={"#414141"}
-              ></TextInput>
-            </View>
-            <View style={[styles.inputs, { marginVertical: 10 }]}>
-              <TextInput
-                style={{ flex: 1, color: "black" }}
-                onChangeText={(text) => setSupPhone(text)}
-                placeholder="Phone"
-                placeholderTextColor={"#414141"}
-                keyboardType="decimal-pad"
-              ></TextInput>
-            </View>
-
-            <Pressable
-              onPress={() => saveSupplier()}
-              style={[styles.btn, { width: 200 }]}
-            >
-              <Text
+              <View
                 style={{
-                  color: "#fff",
-                  fontSize: 15,
-                  fontFamily: "Poppins_400Regular",
+                  width: "90%",
+                  alignItems: "flex-start",
+                  justifyContent: "space-between",
+                  marginVertical: 10,
+                  flexDirection: "row",
                 }}
               >
-                Save
-              </Text>
-            </Pressable>
-          </View>
-        </Pressable>
-      </Modal>
-    </SafeLayout>
+                <View>
+                  <Text style={styles.title}>Add Supplier</Text>
+                  <Text style={styles.desc}>Save supplier contact</Text>
+                </View>
+                <Pressable onPress={() => setVisible(false)}>
+                  <Ionicons name="close" size={24} />
+                </Pressable>
+              </View>
+
+              <View style={[styles.inputs, { marginVertical: 10 }]}>
+                <TextInput
+                  style={{ flex: 1, color: "black" }}
+                  onChangeText={(text) => setSupName(text)}
+                  placeholder="Supplier name"
+                  placeholderTextColor={"#414141"}
+                ></TextInput>
+              </View>
+
+              <View style={[styles.inputs, { marginVertical: 10 }]}>
+                <TextInput
+                  style={{ flex: 1, color: "black" }}
+                  onChangeText={(text) => setProdName(text)}
+                  placeholder="Product name"
+                  placeholderTextColor={"#414141"}
+                ></TextInput>
+              </View>
+              <View style={[styles.inputs, { marginVertical: 10 }]}>
+                <TextInput
+                  style={{ flex: 1, color: "black" }}
+                  onChangeText={(text) => setSupPhone(text)}
+                  placeholder="Phone"
+                  placeholderTextColor={"#414141"}
+                  keyboardType="decimal-pad"
+                ></TextInput>
+              </View>
+
+              <Pressable
+                onPress={() => saveSupplier()}
+                style={[styles.btn, { width: 200 }]}
+              >
+                <Text
+                  style={{
+                    color: "#fff",
+                    fontSize: 15,
+                    fontFamily: "Poppins_400Regular",
+                  }}
+                >
+                  Save
+                </Text>
+              </Pressable>
+            </View>
+          </Pressable>
+        </Modal>
+      </SafeLayout>
+    </KeyboardAvoidingView>
   );
 };
 

@@ -1,7 +1,7 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 import React from "react";
 import SafeLayout from "../components/SafeLayout";
-import logo from "../assets/LOGONAME.png";
+import logo from "../assets/sahihi logo.png";
 import { Link, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
