@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Text,
   View,
+  Platform,
 } from "react-native";
 import React, { useCallback, useEffect, useState } from "react";
 import SafeLayout from "../../../components/SafeLayout";
@@ -22,6 +23,7 @@ import {
   StockAlerts,
 } from "../../../Db/queries";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import DateTimePicker from "@react-native-community/datetimepicker";
 
 import { getDBproducts, getDBshops } from "../../../Db/sqlDB";
 
@@ -40,6 +42,8 @@ const dashboard = () => {
   const [open, setOpen] = useState(false);
   const [totalProfits, setTotalProfits] = useState(0);
   const [totalProducts, setTotalProducts] = useState(0);
+  const [date, setDate] = useState(new Date());
+  const [show, setShow] = useState(false);
 
   const refresh = async () => {
     const sales = await filterSales(filter);
@@ -111,6 +115,16 @@ const dashboard = () => {
       loadData();
     }, [filter]),
   );
+
+  const onChange = (event, selectedDate) => {
+    setShow(false);
+    setVisible(false);
+    setRVisible(true);
+    setFilter(String(new Date(selectedDate).toISOString()));
+    if (selectedDate) {
+      setDate(selectedDate);
+    }
+  };
 
   const getCash = (sales) => {
     // filter all cash sales
@@ -217,7 +231,10 @@ const dashboard = () => {
               >
                 <Text style={styles.desc}>This month's report</Text>
               </Pressable>
-              <Pressable style={{ marginVertical: 10 }}>
+              <Pressable
+                style={{ marginVertical: 10 }}
+                onPress={() => setShow(true)}
+              >
                 <Text style={styles.desc}>Pick a date</Text>
               </Pressable>
             </View>
@@ -260,7 +277,15 @@ const dashboard = () => {
               title={`ksh ${Number(totalSales).toLocaleString()}`}
               iconColor={"#A32424"}
               circleColor={"#F5B7B7"}
-              footer={`${saleCount} Transactions ${filter}`}
+              footer={`${saleCount} Transactions ${
+                filter === "today"
+                  ? "Today"
+                  : filter === "this week"
+                    ? "This week"
+                    : filter === "this month"
+                      ? "This month"
+                      : `on ${date.toDateString()}`
+              }`}
               press={() =>
                 router.push({ pathname: "sales/[id]", params: { id: id } })
               }
@@ -271,7 +296,15 @@ const dashboard = () => {
               title={`ksh ${Number(totalProfits).toLocaleString()}`}
               iconColor={"#00C3D0"}
               circleColor={"#CDEDEF"}
-              footer={`${filter}'s profits`}
+              footer={`${
+                filter === "today"
+                  ? "Today's profit"
+                  : filter === "this week"
+                    ? "This week's profits"
+                    : filter === "this month"
+                      ? "this month's profits"
+                      : `Profits on ${date.toDateString()}`
+              }`}
             ></DashCard>
             <DashCard
               name="Products"
@@ -348,7 +381,14 @@ const dashboard = () => {
                 }}
               >
                 {" "}
-                {filter + "'s"} Report
+                {filter === "today"
+                  ? "today's"
+                  : filter === "this week"
+                    ? "this week's"
+                    : filter === "this month"
+                      ? "This month's"
+                      : `${date.toDateString()} `}
+                Report
               </Text>
               <Pressable onPress={() => setRVisible(false)}>
                 <Ionicons name="close" size={24}></Ionicons>
@@ -412,6 +452,14 @@ const dashboard = () => {
           </View>
         </Pressable>
       </Modal>
+      {show && (
+        <DateTimePicker
+          value={date}
+          mode="date"
+          display={Platform.OS === "android" ? "default" : "spinner"}
+          onChange={onChange}
+        />
+      )}
     </SafeLayout>
   );
 };

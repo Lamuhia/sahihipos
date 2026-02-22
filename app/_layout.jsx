@@ -95,7 +95,7 @@ const _layout = () => {
         await syncdata(flushAsync);
 
         // await showTables();
-        router.replace("login/");
+        router.dismissTo("login/");
       } else {
         Alert.alert("Network Error", "You need to be online to logout");
       }

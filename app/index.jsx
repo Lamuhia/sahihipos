@@ -32,6 +32,9 @@ const requestPermissions = async () => {
 const scheduleDailyReminder = async () => {
   const now = new Date();
   const target = new Date();
+  const Pmtarget = new Date();
+
+  // 9am notifications
 
   target.setHours(9);
   target.setMinutes(0);
@@ -42,6 +45,19 @@ const scheduleDailyReminder = async () => {
   }
 
   const secondsUntil = Math.floor((target.getTime() - now.getTime()) / 1000);
+
+  // 8pm notifications
+
+  Pmtarget.setHours(20);
+  Pmtarget.setMinutes(0);
+  Pmtarget.setSeconds(0);
+
+  if (Pmtarget <= now) {
+    Pmtarget.setDate(Pmtarget.getDate() + 1);
+  }
+
+  const PMsecondsUntil = Math.floor((target.getTime() - now.getTime()) / 1000);
+
   await Notifications.scheduleNotificationAsync({
     content: {
       title: "Sales Reminder 📊",
@@ -49,6 +65,17 @@ const scheduleDailyReminder = async () => {
     },
     trigger: {
       seconds: secondsUntil,
+      repeats: true,
+      type: "timeInterval",
+    },
+  });
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: "Daily Report 📊",
+      body: "View and analyze your shop's performance",
+    },
+    trigger: {
+      seconds: PMsecondsUntil,
       repeats: true,
       type: "timeInterval",
     },

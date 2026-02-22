@@ -156,7 +156,7 @@ const AddProduct = () => {
                     fontFamily: "Poppins_600SemiBold",
                   }}
                 >
-                  {shopname}
+                  {shopname} shop
                 </Text>
               </Text>
             </View>

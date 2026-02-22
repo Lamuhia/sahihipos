@@ -175,7 +175,7 @@ const profile = () => {
   };
 
   const instagramProfileUrl = "instagram://user?username=m.uhia__";
-  const tiktokProfileUrl = "https://www.tiktok.com/muhi.a_";
+  const tiktokProfileUrl = "tiktok://user?username=muhi.a_";
 
   const openInstagram = async () => {
     try {

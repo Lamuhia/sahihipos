@@ -383,6 +383,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     padding: 10,
     borderRadius: 10,
+    marginVertical: 5,
   },
   row: {
     flexDirection: "row",

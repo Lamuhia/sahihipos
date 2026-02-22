@@ -22,7 +22,19 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.adenmuhia.sahihipos"
+      "package": "com.adenmuhia.sahihipos",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "instagram"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
+      "permissions": ["QUERY_ALL_PACKAGES"]
     },
     "web": {
       "favicon": "./assets/favicon.png"

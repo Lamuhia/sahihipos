@@ -645,7 +645,7 @@ const expenses = () => {
 
             <View style={[styles.inputs, { marginVertical: 10 }]}>
               <TextInput
-                style={{ width: "100%" }}
+                style={{ width: "100%", color: "black" }}
                 onChangeText={(text) => {
                   setExName(text);
                 }}
@@ -657,7 +657,7 @@ const expenses = () => {
 
             <View style={[styles.inputs, { marginVertical: 10 }]}>
               <TextInput
-                style={{ width: "100%" }}
+                style={{ width: "100%", color: "black" }}
                 onChangeText={(text) => {
                   setAmount(text);
                 }}

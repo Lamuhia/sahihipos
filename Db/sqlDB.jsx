@@ -357,7 +357,7 @@ export const editSaleStatusDB = async (saleID, deleted, synced) => {
 
 export const GetAllDBSales = async () => {
   const db = await openDB();
-  const rows = await db.getAllAsync(`SELECT * FROM sales;`);
+  const rows = await db.getAllAsync(`SELECT * FROM sales ORDER BY id DESC;`);
   return rows;
 };
 
@@ -371,7 +371,9 @@ export const GetDBSale = async (saleId) => {
 
 export const GetValidSales = async () => {
   const db = await openDB();
-  const rows = await db.getAllAsync(`SELECT * FROM sales WHERE deleted=0;`);
+  const rows = await db.getAllAsync(
+    `SELECT * FROM sales WHERE deleted=0 ORDER BY id DESC;`,
+  );
   return rows;
 };
 
@@ -379,7 +381,7 @@ export const GetValidShopSales = async (id) => {
   const db = await openDB();
   const rows = await db.getAllAsync(
     `
-    SELECT * FROM sales WHERE deleted=0 AND shop_id=?;
+    SELECT * FROM sales WHERE deleted=0 AND shop_id=? ORDER BY id DESC;
     `,
     [id],
   );

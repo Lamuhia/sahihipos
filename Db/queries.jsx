@@ -397,6 +397,12 @@ export const filterProfits = async (Datetime, shopId) => {
       ) {
         return sale;
       }
+    } else {
+      if (
+        String(formatDate(new Date(Datetime))) === String(formatDate(saledate))
+      ) {
+        return sale;
+      }
     }
   });
   const total = filterd.reduce((total, sale) => {
@@ -457,6 +463,12 @@ export const filterSales = async (Datetime, shopId) => {
       if (
         Date.parse(saledate) >= Date.parse(start) &&
         Date.parse(saledate) <= Date.parse(end)
+      ) {
+        return sale;
+      }
+    } else {
+      if (
+        String(formatDate(new Date(Datetime))) === String(formatDate(saledate))
       ) {
         return sale;
       }
@@ -530,6 +542,12 @@ export const filterExpenses = async (shop, period) => {
       if (
         Date.parse(expdate) >= Date.parse(start) &&
         Date.parse(expdate) <= Date.parse(end)
+      ) {
+        return exp;
+      }
+    } else {
+      if (
+        String(formatDate(new Date(period))) === String(formatDate(expdate))
       ) {
         return exp;
       }
