@@ -39,35 +39,8 @@ Notifications.setNotificationHandler({
 });
 
 const scheduleDailyReminder = async () => {
-  const now = new Date();
-  const target = new Date();
-  const Pmtarget = new Date();
-
-  // 9am notifications
-
-  target.setHours(9);
-  target.setMinutes(0);
-  target.setSeconds(0);
-
-  if (target <= now) {
-    target.setDate(target.getDate() + 1);
-  }
-
-  const secondsUntil = Math.floor((target.getTime() - now.getTime()) / 1000);
-
-  // 8pm notifications
-
-  Pmtarget.setHours(20);
-  Pmtarget.setMinutes(0);
-  Pmtarget.setSeconds(0);
-
-  if (Pmtarget <= now) {
-    Pmtarget.setDate(Pmtarget.getDate() + 1);
-  }
-
-  const PMsecondsUntil = Math.floor(
-    (Pmtarget.getTime() - now.getTime()) / 1000,
-  );
+  const existing = await Notifications.getAllScheduledNotificationsAsync();
+  if (existing.length > 0) return;
 
   await Notifications.scheduleNotificationAsync({
     content: {
@@ -75,13 +48,11 @@ const scheduleDailyReminder = async () => {
       body: "Don't forget to record today's sales",
     },
     trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.CALENDAR,
       channelId: "default",
       hour: 9,
       minute: 0,
       repeats: true,
-      // seconds: secondsUntil,
-      // repeats: true,
-      // type: "timeInterval",
     },
   });
   await Notifications.scheduleNotificationAsync({
@@ -90,13 +61,11 @@ const scheduleDailyReminder = async () => {
       body: "View and analyze your shop's performance",
     },
     trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.CALENDAR,
       channelId: "default",
       hour: 20,
       minute: 0,
       repeats: true,
-      // seconds: PMsecondsUntil,
-      // repeats: true,
-      // type: "timeInterval",
     },
   });
 };
@@ -122,10 +91,11 @@ const _layout = () => {
           importance: Notifications.AndroidImportance.HIGH,
         });
       }
+      await scheduleDailyReminder();
     };
 
     setupNotifications();
-    scheduleDailyReminder();
+
     // load db
     initDB();
     // FlushDB();
