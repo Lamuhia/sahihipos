@@ -13,14 +13,20 @@ import {
 } from "../apiCalls/calls";
 import { useNetInfo } from "@react-native-community/netinfo";
 import * as Notifications from "expo-notifications";
+import * as Updates from "expo-updates";
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: true,
-    shouldSetBadge: false,
-  }),
-});
+async function checkForUpdates() {
+  try {
+    const update = await Updates.checkForUpdateAsync();
+
+    if (update.isAvailable) {
+      await Updates.fetchUpdateAsync();
+      await Updates.reloadAsync();
+    }
+  } catch (e) {
+    console.log(e);
+  }
+}
 
 const requestPermissions = async () => {
   const { status } = await Notifications.requestPermissionsAsync();
@@ -29,66 +35,14 @@ const requestPermissions = async () => {
   }
 };
 
-const scheduleDailyReminder = async () => {
-  const now = new Date();
-  const target = new Date();
-  const Pmtarget = new Date();
-
-  // 9am notifications
-
-  target.setHours(9);
-  target.setMinutes(0);
-  target.setSeconds(0);
-
-  if (target <= now) {
-    target.setDate(target.getDate() + 1);
-  }
-
-  const secondsUntil = Math.floor((target.getTime() - now.getTime()) / 1000);
-
-  // 8pm notifications
-
-  Pmtarget.setHours(20);
-  Pmtarget.setMinutes(0);
-  Pmtarget.setSeconds(0);
-
-  if (Pmtarget <= now) {
-    Pmtarget.setDate(Pmtarget.getDate() + 1);
-  }
-
-  const PMsecondsUntil = Math.floor((target.getTime() - now.getTime()) / 1000);
-
-  await Notifications.scheduleNotificationAsync({
-    content: {
-      title: "Sales Reminder 📊",
-      body: "Don't forget to record today's sales",
-    },
-    trigger: {
-      seconds: secondsUntil,
-      repeats: true,
-      type: "timeInterval",
-    },
-  });
-  await Notifications.scheduleNotificationAsync({
-    content: {
-      title: "Daily Report 📊",
-      body: "View and analyze your shop's performance",
-    },
-    trigger: {
-      seconds: PMsecondsUntil,
-      repeats: true,
-      type: "timeInterval",
-    },
-  });
-};
-
 const root = () => {
   const router = useRouter();
   const netinfo = useNetInfo();
 
   useEffect(() => {
     requestPermissions();
-    scheduleDailyReminder();
+    checkForUpdates();
+
     const is_loggedin = async () => {
       //check if tokens exist
       const tokens = await AsyncStorage.getItem("tokens");

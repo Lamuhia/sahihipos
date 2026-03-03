@@ -51,6 +51,9 @@
         "projectId": "a27418c1-161d-4c36-8256-a900d62046bc"
       }
     },
-    "owner": "adenmuhia"
+    "owner": "adenmuhia",
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    }
   }
 }

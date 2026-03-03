@@ -30,6 +30,77 @@ import { useNetInfo } from "@react-native-community/netinfo";
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
 
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+  }),
+});
+
+const scheduleDailyReminder = async () => {
+  const now = new Date();
+  const target = new Date();
+  const Pmtarget = new Date();
+
+  // 9am notifications
+
+  target.setHours(9);
+  target.setMinutes(0);
+  target.setSeconds(0);
+
+  if (target <= now) {
+    target.setDate(target.getDate() + 1);
+  }
+
+  const secondsUntil = Math.floor((target.getTime() - now.getTime()) / 1000);
+
+  // 8pm notifications
+
+  Pmtarget.setHours(20);
+  Pmtarget.setMinutes(0);
+  Pmtarget.setSeconds(0);
+
+  if (Pmtarget <= now) {
+    Pmtarget.setDate(Pmtarget.getDate() + 1);
+  }
+
+  const PMsecondsUntil = Math.floor(
+    (Pmtarget.getTime() - now.getTime()) / 1000,
+  );
+
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: "Sales Reminder 📊",
+      body: "Don't forget to record today's sales",
+    },
+    trigger: {
+      channelId: "default",
+      hour: 9,
+      minute: 0,
+      repeats: true,
+      // seconds: secondsUntil,
+      // repeats: true,
+      // type: "timeInterval",
+    },
+  });
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: "Daily Report 📊",
+      body: "View and analyze your shop's performance",
+    },
+    trigger: {
+      channelId: "default",
+      hour: 20,
+      minute: 0,
+      repeats: true,
+      // seconds: PMsecondsUntil,
+      // repeats: true,
+      // type: "timeInterval",
+    },
+  });
+};
+
 const _layout = () => {
   const [visible, setVisible] = useState(false);
   const netinfo = useNetInfo();
@@ -54,10 +125,11 @@ const _layout = () => {
     };
 
     setupNotifications();
+    scheduleDailyReminder();
     // load db
     initDB();
     // FlushDB();
-  });
+  }, []);
 
   if (!font) {
     return null; // could return a splash screen instead
