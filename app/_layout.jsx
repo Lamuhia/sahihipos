@@ -72,6 +72,7 @@ const scheduleDailyReminder = async () => {
 
 const _layout = () => {
   const [visible, setVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
   const netinfo = useNetInfo();
   const [font] = useFonts({
     PaytoneOne_400Regular,
@@ -84,6 +85,25 @@ const _layout = () => {
   });
 
   useEffect(() => {
+    const syncData = async () => {
+      if (netinfo.isConnected === false) {
+        return;
+      }
+      try {
+        setLoading(true);
+        await Promise.all(
+          sync_shops(),
+          sync_products(),
+          sync_sales(),
+          sync_expenses(),
+          sync_suppliers(),
+        );
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    };
     const setupNotifications = async () => {
       if (Platform.OS === "android") {
         await Notifications.setNotificationChannelAsync("default", {
@@ -98,6 +118,7 @@ const _layout = () => {
 
     // load db
     initDB();
+    syncData();
     // FlushDB();
   }, []);
 
@@ -155,7 +176,8 @@ const _layout = () => {
   //     console.log(error);
   //   }
   // };
-  return (
+
+  return loading === false ? (
     <>
       <Modal
         // style={{ width: 200, height: 200 }}
@@ -318,6 +340,10 @@ const _layout = () => {
         </Stack>
       </SafeLayout>
     </>
+  ) : (
+    <View style={styles.body}>
+      <Text>Loading</Text>
+    </View>
   );
 };
 

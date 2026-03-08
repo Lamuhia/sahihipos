@@ -27,7 +27,7 @@ import {
   getSaleItems,
 } from "../Db/sqlDB";
 
-export const URL_api = "https://torquate-latoria-nonarguable.ngrok-free.dev/";
+export const URL_api = "https://mypocketduka.com/";
 
 export const update_tokens = async () => {
   //get refresh
@@ -76,7 +76,8 @@ export const check_sub_status = async (access) => {
       return true;
     }
   } else {
-    console.log("error occurd while checking sub status");
+    const data = await response.json();
+    console.log(data);
   }
 };
 

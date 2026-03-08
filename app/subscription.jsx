@@ -99,9 +99,14 @@ const subscription = () => {
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>Pay via Mpesa </Text>
 
-            <Text>Paybill Number: 400200</Text>
+            <Text>
+              Paybill Number: <Text style={styles.modalTitle}>400200</Text>{" "}
+            </Text>
 
-            <Text>Account Number: 0115314375</Text>
+            <Text>
+              Account Number:{" "}
+              <Text style={styles.modalTitle}>1241350</Text>{" "}
+            </Text>
 
             <Text
               style={{
