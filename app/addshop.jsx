@@ -117,10 +117,11 @@ const Addshop = () => {
               height: 50,
             }}
           >
+            <Text>Shop name</Text>
             <TextInput
               style={styles.textinput}
               placeholder="Shop name..."
-              placeholderTextColor={"#414141"}
+              placeholderTextColor={"#585858ff"}
               value={name}
               onChangeText={setName}
             />
@@ -132,13 +133,14 @@ const Addshop = () => {
               alignItems: "start",
             }}
           >
+            <Text>Description</Text>
             <TextInput
               value={description}
               style={styles.textArea}
               multiline={true}
               numberOfLines={7}
               placeholder="Describe the shop..."
-              placeholderTextColor={"#414141"}
+              placeholderTextColor={"#585858ff"}
               textAlignVertical="top"
               onChangeText={setDescription}
             />

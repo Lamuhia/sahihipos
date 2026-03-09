@@ -212,11 +212,12 @@ const editProduct = () => {
                 alignItems: "start",
               }}
             >
+              <Text>Product Name</Text>
               <TextInput
                 value={name}
                 style={styles.textinput}
                 placeholder="Product name"
-                placeholderTextColor={"#414141"}
+                placeholderTextColor={"#585858ff"}
                 onChangeText={setName}
               />
             </View>
@@ -224,32 +225,34 @@ const editProduct = () => {
               <View
                 style={{
                   flex: 1,
-                  flexDirection: "row",
-                  alignItems: "center",
+                  flexDirection: "column",
+                  alignItems: "start",
                   justifyContent: "center",
                 }}
               >
+                <Text>Buying Price</Text>
                 <TextInput
                   value={bp.toString()}
                   style={{ ...styles.textinput, width: "100%" }}
                   keyboardType="decimal-pad"
-                  placeholder="Buying Price"
-                  placeholderTextColor={"#414141"}
+                  placeholder="0.00"
+                  placeholderTextColor={"#585858ff"}
                   onChangeText={setBp}
                 />
               </View>
               <View
                 style={{
                   flex: 1,
-                  flexDirection: "row",
-                  alignItems: "center",
+                  flexDirection: "column",
+                  alignItems: "start",
                   justifyContent: "center",
                 }}
               >
+                <Text>Selling Price</Text>
                 <TextInput
                   style={{ ...styles.textinput, width: "100%" }}
-                  placeholder="Selling price"
-                  placeholderTextColor={"#414141"}
+                  placeholder="0.00"
+                  placeholderTextColor={"#585858ff"}
                   keyboardType="decimal-pad"
                   value={sp.toString()}
                   onChangeText={setSp}
@@ -262,11 +265,12 @@ const editProduct = () => {
                 alignItems: "start",
               }}
             >
+              <Text>Stock</Text>
               <TextInput
                 style={styles.textinput}
                 keyboardType="number-pad"
-                placeholder="Stock"
-                placeholderTextColor={"#414141"}
+                placeholder="0"
+                placeholderTextColor={"#585858ff"}
                 value={stock.toString()}
                 onChangeText={setStock}
               />
@@ -283,7 +287,7 @@ const editProduct = () => {
                 multiline={true}
                 numberOfLines={7}
                 placeholder="description..."
-                placeholderTextColor={"#414141"}
+                placeholderTextColor={"#585858ff"}
                 textAlignVertical="top"
                 value={product.description}
                 onChangeText={setDes}

@@ -158,7 +158,7 @@ export const getDBproducts = async (shopID) => {
   const db = await openDB();
   const rows = await db.getAllAsync(
     `
-    SELECT * FROM products WHERE shop_id=? AND deleted=0;
+    SELECT * FROM products WHERE shop_id=? AND deleted=0 ORDER BY name ASC;
     `,
     [shopID],
   );
