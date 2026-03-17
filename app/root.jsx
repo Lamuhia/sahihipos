@@ -15,13 +15,15 @@ import { Link, useFocusEffect, useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import logo from "../assets/logo.png";
 import { loadShops } from "../Db/queries";
-import { load_user_data } from "../apiCalls/calls";
+import { load_user_data, refresh_user_data } from "../apiCalls/calls";
 
 import { getAllDBshops, getDBshops } from "../Db/sqlDB";
+import { useNetInfo } from "@react-native-community/netinfo";
 
 const Shop = () => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const netinfo = useNetInfo();
 
   const [shops, setShops] = useState([]);
   const [allshops, setallShops] = useState([]);
@@ -29,30 +31,57 @@ const Shop = () => {
   // loade user's details to assync
   useFocusEffect(
     useCallback(() => {
+      let isActive = true;
       async function getShops() {
         const [loadedshops, alloadedshops] = await Promise.all([
           getDBshops(),
           getAllDBshops(),
         ]);
         // console.log("valid shops", loadedshops);
-        setShops(loadedshops);
-        setallShops(alloadedshops);
+        if (isActive) {
+          setShops(loadedshops);
+          setallShops(alloadedshops);
+        }
         // console.log("all shops", alloadedshops);
       }
-
-      const loadData = async () => {
-        // load userdata from backend
-        try {
-          getShops();
-        } catch (error) {
-          console.log(error);
-        }
+      getShops();
+      return () => {
+        isActive = false;
       };
-      loadData();
     }, []),
   );
 
-  return (
+  useEffect(() => {
+    if (netinfo.isConnected) {
+      const loadData = async () => {
+        // load userdata from backend
+        try {
+          setLoading(true);
+          await refresh_user_data();
+          const [loadedshops, alloadedshops] = await Promise.all([
+            getDBshops(),
+            getAllDBshops(),
+          ]);
+
+          setShops(loadedshops);
+          setallShops(alloadedshops);
+        } catch (error) {
+          console.log(error);
+        } finally {
+          setLoading(false);
+        }
+      };
+      loadData();
+    }
+  }, [netinfo.isConnected]);
+
+  return loading === true ? (
+    <>
+      <View style={styles.empty}>
+        <Text>Loading...</Text>
+      </View>
+    </>
+  ) : (
     <SafeAreaView
       style={{ backgroundColor: "#ddd", flex: 1, paddingHorizontal: 10 }}
     >

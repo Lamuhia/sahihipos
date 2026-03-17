@@ -6,6 +6,7 @@ import {
   Text,
   TextInput,
   View,
+  ScrollView,
 } from "react-native";
 import React, { useCallback, useEffect, useState } from "react";
 import SafeLayout from "../components/SafeLayout";
@@ -89,61 +90,63 @@ const subscription = () => {
 
   return (
     <SafeLayout style={{ alignItems: "center" }}>
-      <Modal
-        visible={visible}
-        animationType="fade"
-        transparent={true}
-        onRequestClose={() => setVisible(false)}
-      >
-        <View style={styles.modalbg}>
-          <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Pay via Mpesa </Text>
+      <ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: "center" }}>
+        <Modal
+          visible={visible}
+          animationType="fade"
+          transparent={true}
+          onRequestClose={() => setVisible(false)}
+        >
+          <View style={styles.modalbg}>
+            <View style={styles.modalCard}>
+              <Text style={styles.modalTitle}>Pay via Mpesa </Text>
 
-            <Text>
-              Paybill Number: <Text style={styles.modalTitle}>400200</Text>{" "}
-            </Text>
-
-            <Text>
-              Account Number:{" "}
-              <Text style={styles.modalTitle}>1241350</Text>{" "}
-            </Text>
-
-            <Text
-              style={{
-                width: "80%",
-                fontFamily: "Poppins_500Medium",
-                textAlign: "center",
-              }}
-            >
-              Pay{" "}
-              {subPackage === "daily"
-                ? "kES 20"
-                : subPackage === "weekly"
-                  ? "KES 100"
-                  : "KES 300"}{" "}
-              then send the payment details to +254 115314375 to be
-              reconnected{" "}
-            </Text>
-
-            <Pressable
-              style={styles.btn}
-              onPress={() => {
-                Toast.show({
-                  type: "info",
-                  text1: "Checking...",
-                  position: "top",
-                });
-                setVisible(false);
-                setLoading(true);
-                check();
-              }}
-            >
-              <Text style={{ fontFamily: "Poppins_500Medium" }}>
-                Confirm subscription
+              <Text>
+                Paybill Number:{" "}
+                <Text style={styles.modalTitle}>400200</Text>{" "}
               </Text>
-            </Pressable>
 
-            {/* <TextInput
+              <Text>
+                Account Number:{" "}
+                <Text style={styles.modalTitle}>1241350</Text>{" "}
+              </Text>
+
+              <Text
+                style={{
+                  width: "80%",
+                  fontFamily: "Poppins_500Medium",
+                  textAlign: "center",
+                }}
+              >
+                Pay{" "}
+                {subPackage === "daily"
+                  ? "kES 20"
+                  : subPackage === "weekly"
+                    ? "KES 100"
+                    : "KES 300"}{" "}
+                then send the payment details to +254 115314375 to be
+                reconnected{" "}
+              </Text>
+
+              <Pressable
+                style={styles.btn}
+                onPress={() => {
+                  Toast.show({
+                    type: "info",
+                    text1: "Checking...",
+                    position: "top",
+                  });
+                  setVisible(false);
+                  setLoading(true);
+                  check();
+                }}
+              >
+                <Text style={{ fontFamily: "Poppins_500Medium" }}>
+                  Confirm subscription
+                </Text>
+              </Pressable>
+
+              {/* <TextInput
               onChangeText={(text) => setPhone(text)}
               style={[styles.input]}
               placeholder="eg. 0712345678"
@@ -163,135 +166,142 @@ const subscription = () => {
                 Send Prompt
               </Text>
             </Pressable> */}
+            </View>
           </View>
-        </View>
-      </Modal>
-      <View style={styles.container}>
-        <View>
-          <Text style={{ ...styles.title }}>Subscription</Text>
-          <Text style={{ fontFamily: "Poppins_400Regular" }}>
-            Choose your desired package to continue
-          </Text>
-        </View>
+        </Modal>
+        <View style={styles.container}>
+          <View>
+            <Text style={{ ...styles.title }}>Subscription</Text>
+            <Text style={{ fontFamily: "Poppins_400Regular" }}>
+              Choose your desired package to continue
+            </Text>
+          </View>
 
-        <Pressable
-          onPress={() => {
-            setSubPackage("daily");
-            setVisible(true);
-          }}
-          style={({ pressed }) => [
-            styles.pCard,
-            pressed && styles.pCardPressed,
-          ]}
-        >
-          <View style={styles.row}>
-            <View
-              style={{
-                width: 24,
-                height: 24,
-                borderRadius: 100,
-                borderWidth: 6,
-                borderColor: "#09c398",
-              }}
-            ></View>
-            <View>
-              <Text
-                style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 15 }}
-              >
-                DAILY
-              </Text>
-              <Text style={{ fontFamily: "Poppins_300Light", width: 100 }}>
-                Pay daily for 24hrs
-              </Text>
+          <Pressable
+            onPress={() => {
+              setSubPackage("daily");
+              setVisible(true);
+            }}
+            style={({ pressed }) => [
+              styles.pCard,
+              pressed && styles.pCardPressed,
+            ]}
+          >
+            <View style={styles.row}>
+              <View
+                style={{
+                  width: 24,
+                  height: 24,
+                  borderRadius: 100,
+                  borderWidth: 6,
+                  borderColor: "#09c398",
+                }}
+              ></View>
+              <View>
+                <Text
+                  style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 15 }}
+                >
+                  DAILY
+                </Text>
+                <Text style={{ fontFamily: "Poppins_300Light", width: 100 }}>
+                  Pay daily for 24hrs
+                </Text>
+              </View>
             </View>
-          </View>
-          <View style={styles.row}>
-            <Text>KES</Text>
-            <Text style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 24 }}>
-              20
-            </Text>
-            <Text>/=</Text>
-          </View>
-        </Pressable>
-        <Pressable
-          onPress={() => {
-            setSubPackage("weekly");
-            setVisible(true);
-          }}
-          style={({ pressed }) => [
-            styles.pCard,
-            pressed && styles.pCardPressed,
-          ]}
-        >
-          <View style={styles.row}>
-            <View
-              style={{
-                width: 24,
-                height: 24,
-                borderRadius: 100,
-                borderWidth: 6,
-                borderColor: "#FF8D28",
-              }}
-            ></View>
-            <View>
+            <View style={styles.row}>
+              <Text>KES</Text>
               <Text
-                style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 15 }}
+                style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 24 }}
               >
-                WEEKLY
+                20
               </Text>
-              <Text style={{ fontFamily: "Poppins_300Light", width: 100 }}>
-                Pay weekly and save 5%
-              </Text>
+              <Text>/=</Text>
             </View>
-          </View>
-          <View style={styles.row}>
-            <Text>KES</Text>
-            <Text style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 24 }}>
-              100
-            </Text>
-            <Text>/=</Text>
-          </View>
-        </Pressable>
-        <Pressable
-          onPress={() => {
-            setSubPackage("monthly");
-            setVisible(true);
-          }}
-          style={({ pressed }) => [
-            styles.pCard,
-            pressed && styles.pCardPressed,
-          ]}
-        >
-          <View style={styles.row}>
-            <View
-              style={{
-                width: 24,
-                height: 24,
-                borderRadius: 100,
-                borderWidth: 6,
-                borderColor: "#5239E2",
-              }}
-            ></View>
-            <View>
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              setSubPackage("weekly");
+              setVisible(true);
+            }}
+            style={({ pressed }) => [
+              styles.pCard,
+              pressed && styles.pCardPressed,
+            ]}
+          >
+            <View style={styles.row}>
+              <View
+                style={{
+                  width: 24,
+                  height: 24,
+                  borderRadius: 100,
+                  borderWidth: 6,
+                  borderColor: "#FF8D28",
+                }}
+              ></View>
+              <View>
+                <Text
+                  style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 15 }}
+                >
+                  WEEKLY
+                </Text>
+                <Text style={{ fontFamily: "Poppins_300Light", width: 100 }}>
+                  Pay weekly and save 5%
+                </Text>
+              </View>
+            </View>
+            <View style={styles.row}>
+              <Text>KES</Text>
               <Text
-                style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 15 }}
+                style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 24 }}
               >
-                MONTHLY
+                100
               </Text>
-              <Text style={{ fontFamily: "Poppins_300Light", width: 100 }}>
-                Pay monthly and save 5%
-              </Text>
+              <Text>/=</Text>
             </View>
-          </View>
-          <View style={styles.row}>
-            <Text>KES</Text>
-            <Text style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 24 }}>
-              300
-            </Text>
-            <Text>/=</Text>
-          </View>
-        </Pressable>
-      </View>
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              setSubPackage("monthly");
+              setVisible(true);
+            }}
+            style={({ pressed }) => [
+              styles.pCard,
+              pressed && styles.pCardPressed,
+            ]}
+          >
+            <View style={styles.row}>
+              <View
+                style={{
+                  width: 24,
+                  height: 24,
+                  borderRadius: 100,
+                  borderWidth: 6,
+                  borderColor: "#5239E2",
+                }}
+              ></View>
+              <View>
+                <Text
+                  style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 15 }}
+                >
+                  MONTHLY
+                </Text>
+                <Text style={{ fontFamily: "Poppins_300Light", width: 100 }}>
+                  Pay monthly and save 5%
+                </Text>
+              </View>
+            </View>
+            <View style={styles.row}>
+              <Text>KES</Text>
+              <Text
+                style={{ fontFamily: "Poppins_800ExtraBold", fontSize: 24 }}
+              >
+                300
+              </Text>
+              <Text>/=</Text>
+            </View>
+          </Pressable>
+        </View>
+      </ScrollView>
     </SafeLayout>
   );
 };
@@ -309,6 +319,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#fafafa",
     borderRadius: 20,
     marginVertical: 20,
+    flexWrap: "wrap",
   },
   pCardPressed: {
     backgroundColor: "#dadadaff",
@@ -318,6 +329,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 10,
+    flexWrap: "wrap",
   },
   modalbg: {
     flex: 1,
@@ -328,11 +340,13 @@ const styles = StyleSheet.create({
   modalCard: {
     backgroundColor: "#fff",
     width: "80%",
-    height: "40%",
+    // height: "40%",
+    paddingVertical: 30,
     alignItems: "center",
     justifyContent: "space-evenly",
     borderRadius: 30,
     elevation: 5,
+    gap: 20,
   },
   modalTitle: {
     fontFamily: "Poppins_700Bold",
@@ -372,12 +386,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     padding: 5,
+    flexWrap: "wrap",
   },
   feature: {
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
     marginVertical: 10,
+    flexWrap: "wrap",
   },
   bullet: {
     width: 10,
@@ -390,7 +406,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "#0BE0AF",
-    height: 70,
+    // height: 70,
+    paddingVertical: 18,
     borderRadius: 50,
     elevation: 2,
   },

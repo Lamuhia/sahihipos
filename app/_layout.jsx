@@ -29,10 +29,11 @@ import { FlushDB, initDB } from "../Db/sqlDB";
 import { useNetInfo } from "@react-native-community/netinfo";
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
+import { Redirect } from "expo-router";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
     shouldPlaySound: true,
     shouldSetBadge: false,
   }),
@@ -73,6 +74,8 @@ const scheduleDailyReminder = async () => {
 const _layout = () => {
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [user, setUser] = useState(null);
+
   const netinfo = useNetInfo();
   const [font] = useFonts({
     PaytoneOne_400Regular,
@@ -85,6 +88,11 @@ const _layout = () => {
   });
 
   useEffect(() => {
+    const checkUser = async () => {
+      const tokens = await AsyncStorage.getItem("tokens");
+      setUser(tokens);
+    };
+    checkUser();
     const syncData = async () => {
       if (netinfo.isConnected === false) {
         return;
@@ -176,6 +184,10 @@ const _layout = () => {
   //     console.log(error);
   //   }
   // };
+
+  if (user === null) {
+    return <Redirect href="/login" />;
+  }
 
   return loading === false ? (
     <>

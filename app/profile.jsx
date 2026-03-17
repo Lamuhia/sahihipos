@@ -129,7 +129,7 @@ const profile = () => {
           await syncdata(flushAsync);
 
           // await showTables();
-          router.replace("login/");
+          router.replace("/login");
         } catch (error) {
           Alert.alert("", error);
         } finally {

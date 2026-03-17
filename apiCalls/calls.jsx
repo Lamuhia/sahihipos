@@ -661,6 +661,135 @@ export const sync_products = async () => {
   }
 };
 
+export const refresh_user_data = async () => {
+  try {
+    // get Items from backend
+    const [shops, sales, products, expenses, suppliers] = await Promise.all([
+      get_shops(),
+      get_sales(),
+      get_products(),
+      get_expenses(),
+      get_suppliers(),
+    ]);
+
+    const [
+      front_shops,
+      front_prods,
+      front_sales,
+      front_expenses,
+      front_suppliers,
+    ] = await Promise.all([
+      getAllDBshops(),
+      getAllDBproducts(),
+      GetAllDBSales(),
+      getExpenses(),
+      getSuppliers(),
+    ]);
+    // Expenses
+    const newExpenses = [];
+    for (let exp of expenses) {
+      const found = front_expenses.find(
+        (fexp) => String(fexp.expense_id) === String(exp.expense_id),
+      );
+
+      if (!found) {
+        newExpenses.push({
+          store: exp.store,
+          expense_id: exp.expense_id,
+          name: exp.name,
+          amount: exp.amount,
+          synced: true,
+          date: exp.date,
+        });
+      }
+    }
+    if (newExpenses.length > 0) {
+      const updated = [...front_expenses, ...newExpenses];
+      await AsyncStorage.setItem("expenses", JSON.stringify(updated));
+    }
+    // Suppliers
+    const newSuppliers = [];
+    for (let supp of suppliers) {
+      const found = front_suppliers.find(
+        (fsupp) => String(fsupp.supplier_id) === String(supp.supplier_id),
+      );
+
+      if (!found) {
+        newSuppliers.push({
+          name: supp.name,
+          supplier_id: supp.supplier_id,
+          product_name: supp.product_name,
+          phone_number: supp.phone_number,
+          synced: true,
+        });
+      }
+    }
+    if (newSuppliers.length > 0) {
+      const updated = [...front_suppliers, ...newSuppliers];
+      await AsyncStorage.setItem("suppliers", JSON.stringify(updated));
+    }
+
+    // filter shops that are not in frontend
+    for (let bshop of shops) {
+      const found = front_shops.find(
+        (shop) => String(shop.shopId) === String(bshop.shopId),
+      );
+      if (!found) {
+        // create shop
+        await addNewShopFromBackend(
+          bshop.name,
+          bshop.description,
+          bshop.date_created,
+          bshop.shopId,
+        );
+      }
+    }
+
+    // filter product that are not in frontend
+    for (let bprod of products) {
+      const found = front_prods.find(
+        (prod) => String(prod.productId) === String(bprod.productId),
+      );
+      if (!found) {
+        // create product
+        await addNewProductFromBackend(
+          bprod.name,
+          bprod.description,
+          bprod.date_created,
+          bprod.buying_price,
+          bprod.selling_price,
+          bprod.profit,
+          bprod.stock,
+          bprod.shopId,
+          bprod.productId,
+        );
+      }
+    }
+    // filter sales that are not in frontend
+    for (let bsale of sales) {
+      const found = front_sales.find(
+        (sale) => String(sale.saleId) === String(bsale.saleId),
+      );
+      if (!found) {
+        const sale_items = await get_sale_items(bsale.saleId);
+        // create sale
+        await addNewSaleFromBackend(
+          bsale.total,
+          bsale.profit,
+          bsale.discount,
+          bsale.payment_method,
+          bsale.shopId,
+          bsale.createdAt,
+          sale_items,
+          bsale.saleId,
+        );
+      }
+    }
+  } catch (error) {
+    console.log("Sync failed:", error);
+  }
+};
+
 export const load_user_data = async () => {
   // get users shops, sales, products from backend
   const [shops, sales, products, expenses, suppliers] = await Promise.all([

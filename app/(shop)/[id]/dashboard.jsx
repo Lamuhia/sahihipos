@@ -266,8 +266,8 @@ const dashboard = () => {
               style={{ flexDirection: "row", gap: 5 }}
               onPress={() => setVisible(true)}
             >
-              <Text>Filter</Text>
-              <Ionicons name="filter" size={24} />
+              <Text>Reports</Text>
+              <Ionicons name="analytics-outline" size={24} />
             </Pressable>
           </View>
           <View style={styles.grid}>
@@ -489,11 +489,11 @@ const styles = StyleSheet.create({
     gap: 0,
   },
   title: {
-    fontSize: 30,
+    fontSize: 24,
     fontFamily: "Poppins_700Bold",
   },
   desc: {
-    fontSize: 15,
+    fontSize: 12,
     fontFamily: "Poppins_600SemiBold",
   },
   btn: {

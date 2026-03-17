@@ -15,7 +15,6 @@ export default function TermsAndPrivacyScreen(props) {
           please do not use the application.
         </Text>
 
-        {/* SECTION */}
         <Text style={styles.heading}>1. Eligibility</Text>
         <Text style={styles.paragraph}>
           You must be at least 18 years old and legally authorized to operate a
@@ -64,7 +63,7 @@ export default function TermsAndPrivacyScreen(props) {
         <Text style={styles.paragraph}>
           Limited data may be shared with payment providers, hosting services,
           or authorities when required by law. We do not share data for
-          advertising.
+          advertising and we do not sell user data to third parties.
         </Text>
 
         <Text style={styles.heading}>9. Security</Text>
@@ -102,7 +101,35 @@ export default function TermsAndPrivacyScreen(props) {
           {"\n"}Email: support@mypocketduka.com
         </Text>
 
-        <Text style={styles.footer}>Last Updated: [Date]</Text>
+        <Text style={styles.heading}>15. Personal Information</Text>
+        <Text style={styles.paragraph}>
+          We may collect personal information such as your name, phone number,
+          email address, and business details when you create an account or use
+          the application.
+        </Text>
+
+        <Text style={styles.heading}>16. Device Information</Text>
+        <Text style={styles.paragraph}>
+          The application may automatically collect device information such as
+          device model, operating system version, and application usage data for
+          security, troubleshooting, and performance improvements.
+        </Text>
+
+        <Text style={styles.heading}>17. Data Retention</Text>
+        <Text style={styles.paragraph}>
+          We retain your account and business data for as long as your account
+          remains active or as necessary to provide the service and comply with
+          legal obligations.
+        </Text>
+
+        <Text style={styles.heading}>18. User Rights</Text>
+        <Text style={styles.paragraph}>
+          Users may request correction, export, or deletion of their personal
+          data by contacting support. We will respond to such requests within a
+          reasonable timeframe.
+        </Text>
+
+        <Text style={styles.footer}>Last Updated: March 2026</Text>
       </ScrollView>
       <Pressable
         onPress={props.press}
